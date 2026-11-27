@@ -1046,6 +1046,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manualTripNewTrip => 'Create new trip';
 
   @override
+  String get manualTripTaxiHint =>
+      'You\'ve selected taxi as mode of transportation. Please note, that according to the rule of traewelling.de, this is only allowed if it\'s due to passenger rides, deadheading or an on-call cab. So for example, you can add a ride that happened due to a cancelled train, but not your cab to the airport. (You should take public transport for that anyway 🤨)';
+
+  @override
   String get taxi => 'Taxi';
 
   @override

@@ -303,6 +303,7 @@
     "manualTripOverviewTitle": "Fahrten",
     "notifyInfo": "Probleme mit Pushbenachrichtigungen gehabt in letzter Zeit? Bitte versuche sie zu de- und dann wieder zu aktivieren. Diese Nachricht wird noch {counter} Mal erscheinen.",
     "manualTripNewTrip": "Neue Fahrt erstellen",
+    "manualTripTaxiHint": "Du hast Taxi als Kategorie ausgewählt. Das ist nach den Regeln von traewelling.de nur erlaubt, wenn es sich um ein Ruftaxi handelt, oder um eine Taxifahrt durch Fahrgastrechte oder Gastfahrten. Wenn diese Taxifahrt statt deinem Zug stattfindet ist das also okay, aber deine Fahrt zum Flughafen eher nicht. (Da solltest du ehhh mit den öffentlichen hinfahren 🤨)",
     "taxi": "Taxi",
     "plane": "Flugzeug",
     "freightTrain": "Güterzug",

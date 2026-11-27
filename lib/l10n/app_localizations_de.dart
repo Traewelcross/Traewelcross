@@ -1053,6 +1053,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get manualTripNewTrip => 'Neue Fahrt erstellen';
 
   @override
+  String get manualTripTaxiHint =>
+      'Du hast Taxi als Kategorie ausgewählt. Das ist nach den Regeln von traewelling.de nur erlaubt, wenn es sich um ein Ruftaxi handelt, oder um eine Taxifahrt durch Fahrgastrechte oder Gastfahrten. Wenn diese Taxifahrt statt deinem Zug stattfindet ist das also okay, aber deine Fahrt zum Flughafen eher nicht. (Da solltest du ehhh mit den öffentlichen hinfahren 🤨)';
+
+  @override
   String get taxi => 'Taxi';
 
   @override

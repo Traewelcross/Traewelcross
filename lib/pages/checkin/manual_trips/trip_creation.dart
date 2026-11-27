@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:traewelcross/components/alert_card.dart';
 import 'package:traewelcross/components/app_bar_title.dart';
 import 'package:traewelcross/components/main_scaffold.dart';
 import 'package:traewelcross/components/ride_icon_tag.dart';
@@ -153,7 +154,8 @@ class _TripCreationState extends State<TripCreation> {
                 mainAxisSize: .min,
                 crossAxisAlignment: .start,
                 children: [
-                  //TODO: Not every category is allowed
+                  if(tD.category == .taxi)
+                  AlertCard(text: localize.manualTripTaxiHint, type: .warning),
                   DropdownMenu(
                     selectOnly: true,
                     initialSelection: tD.category,
@@ -172,7 +174,7 @@ class _TripCreationState extends State<TripCreation> {
                     ),
                     enableSearch: false,
                     dropdownMenuEntries: DepartTypes.values
-                        .where((v) => v.value != "")
+                        .where((v) => v.value != "" && v.validForTripCreation)
                         .map<DropdownMenuEntry>((v) {
                           return DropdownMenuEntry(
                             value: v,

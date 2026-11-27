@@ -1910,6 +1910,12 @@ abstract class AppLocalizations {
   /// **'Create new trip'**
   String get manualTripNewTrip;
 
+  /// No description provided for @manualTripTaxiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve selected taxi as mode of transportation. Please note, that according to the rule of traewelling.de, this is only allowed if it\'s due to passenger rides, deadheading or an on-call cab. So for example, you can add a ride that happened due to a cancelled train, but not your cab to the airport. (You should take public transport for that anyway 🤨)'**
+  String get manualTripTaxiHint;
+
   /// No description provided for @taxi.
   ///
   /// In en, this message translates to:

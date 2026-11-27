@@ -2,48 +2,49 @@ import 'package:json_annotation/json_annotation.dart';
 
 enum DepartTypes {
   @JsonValue("express")
-  express("express"),
+  express("express",true),
 
   @JsonValue("nationalExpress")
-  nationalExpress("nationalExpress"),
+  nationalExpress("nationalExpress",false),
 
   @JsonValue("national")
-  national("national"),
+  national("national",false),
 
   @JsonValue("regionalExp")
-  regionalExp("regionalExp"),
+  regionalExp("regionalExp",false),
 
   @JsonValue("regional")
-  regional("regional"),
+  regional("regional",true),
 
   @JsonValue("suburban")
-  subUrban("suburban"),
+  subUrban("suburban",true),
 
   @JsonValue("subway")
-  subway("subway"),
+  subway("subway",true),
 
   @JsonValue("tram")
-  tram("tram"),
+  tram("tram",true),
 
   @JsonValue("bus")
-  bus("bus"),
+  bus("bus",true),
 
   @JsonValue("ferry")
-  ferry("ferry"),
+  ferry("ferry",true),
 
   @JsonValue("taxi")
-  taxi("taxi"),
+  taxi("taxi",true),
 
   @JsonValue("plane")
-  plane("plane"),
+  plane("plane",true),
 
   @JsonValue("freightTrain")
-  freightTrain("freightTrain"),
+  freightTrain("freightTrain",true),
 
-  all("");
+  all("",false);
 
   final String value;
-  const DepartTypes(this.value);
+  final bool validForTripCreation;
+  const DepartTypes(this.value, this.validForTripCreation);
 
   @override
   String toString() => value;
