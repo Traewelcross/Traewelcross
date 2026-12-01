@@ -27,30 +27,23 @@ class AddTicket extends StatefulWidget {
 }
 
 class _AddTicketState extends State<AddTicket> {
-  Code ticketC = Code(format: Format.aztec);
-  Ticket t = Ticket(data: Uint8List(0), format: 0, uuid: "");
+  Barcode? ticketC;
+  BarcodeFormat selectedFormat = .aztec;
+  Ticket t = Ticket(data: Uint8List(0), format: .aztec, uuid: "");
   bool ticketDataSet = false;
   bool processing = false;
   Future<void> processImage(XFile image) async {
     setState(() {
       processing = true;
     });
-    Code result = await zx.readBarcodeImagePath(
-      image,
-      DecodeParams(
-        imageFormat: ImageFormat.bgr,
-        tryHarder: true,
-        tryDownscale: true,
-        tryInverted: true,
-        maxNumberOfSymbols: 4096,
-        maxSize: 4096,
-      ),
-    );
+    Barcode? result = await BarcodeReader(
+      options: ReaderOptions(tryHarder: true, tryDownscale: true), formats: BarcodeFormat.writable.where((f) => f != .isbn).toSet()
+    ).read(await image.readAsBytes());
     if (!mounted) return;
     setState(() {
       processing = false;
     });
-    if (result.rawBytes == null) return;
+    if (result?.bytes == null) return;
     ticketC = result;
     setState(() {
       ticketDataSet = true;
@@ -141,30 +134,30 @@ class _AddTicketState extends State<AddTicket> {
                               enableSearch: false,
                               enableFilter: false,
                               selectOnly: true,
-                              initialSelection: Format.aztec,
-                              dropdownMenuEntries: <DropdownMenuEntry<int>>[
+                              initialSelection: BarcodeFormat.aztec,
+                              dropdownMenuEntries: <DropdownMenuEntry<BarcodeFormat>>[
                                 DropdownMenuEntry(
-                                  value: Format.aztec,
+                                  value: BarcodeFormat.aztec,
                                   label: "AZTEC",
                                 ),
                                 DropdownMenuEntry(
-                                  value: Format.qrCode,
+                                  value: BarcodeFormat.qrCode,
                                   label: "QR-Code",
                                 ),
                                 DropdownMenuEntry(
-                                  value: Format.dataMatrix,
+                                  value: BarcodeFormat.dataMatrix,
                                   label: "Data Matrix",
                                 ),
                                 DropdownMenuEntry(
-                                  value: Format.pdf417,
+                                  value: BarcodeFormat.pdf417,
                                   label: "PDF 417",
                                 ),
                                 DropdownMenuEntry(
-                                  value: Format.code128,
+                                  value: BarcodeFormat.code128,
                                   label: "Code 128",
                                 ),
                               ],
-                              onSelected: (v) => ticketC.format = v,
+                              onSelected: (v) => selectedFormat = v!,
                             ),
                             SizedBox(height: 8),
                             TextField(
@@ -177,7 +170,6 @@ class _AddTicketState extends State<AddTicket> {
                             SizedBox(height: 8),
                             FilledButton.icon(
                               onPressed: () {
-                                ticketC.text = controller.value.text;
                                 setState(() {
                                   ticketDataSet = true;
                                 });
@@ -208,7 +200,7 @@ class _AddTicketState extends State<AddTicket> {
                               Text(localize.ticketAddTicketDataSuccess),
                               TextButton(
                                 onPressed: () {
-                                  ticketC = Code();
+                                  ticketC = null;
                                   setState(() {
                                     ticketDataSet = false;
                                   });
@@ -312,8 +304,8 @@ class _AddTicketState extends State<AddTicket> {
               onPressed: ticketDataSet == true
                   ? () async {
                       t.uuid = UuidV4().generate();
-                      t.data = ticketC.rawBytes ?? utf8.encode(controller.text);
-                      t.format = ticketC.format!;
+                      t.data = ticketC?.bytes ?? utf8.encode(controller.text);
+                      t.format = selectedFormat;
                       t.notes = notesController.text;
                       t.name = nameController.text;
                       await TicketManager.addTicket(t);

@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_zxing/flutter_zxing.dart';
 import 'package:json_annotation/json_annotation.dart';
 import "dart:typed_data";
 

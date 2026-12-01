@@ -1,4 +1,4 @@
-import 'package:barcode/barcode.dart';
+import 'package:barcode/barcode.dart' as bcc;
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,12 +15,12 @@ class TicketView extends StatelessWidget {
   final int index;
   String getTicketCode() {
     final bc = switch (ticket.format) {
-      Format.aztec => Barcode.aztec(minECCPercent: 50),
-      Format.pdf417 => Barcode.pdf417(),
-      Format.qrCode => Barcode.qrCode(errorCorrectLevel: .high),
-      Format.code128 => Barcode.code128(),
-      Format.dataMatrix => Barcode.dataMatrix(),
-      _ => Barcode.aztec(),
+      BarcodeFormat.aztec => bcc.Barcode.aztec(minECCPercent: 50),
+      BarcodeFormat.pdf417  => bcc.Barcode.pdf417(),
+      BarcodeFormat.qrCode => bcc.Barcode.qrCode(errorCorrectLevel: .high),
+      BarcodeFormat.code128 => bcc.Barcode.code128(),
+      BarcodeFormat.dataMatrix => bcc.Barcode.dataMatrix(),
+      _ => bcc.Barcode.aztec(),
     };
     return bc.toSvgBytes(ticket.data, width: 200, height: 200, drawText: false);
   }
