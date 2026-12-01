@@ -98,6 +98,12 @@ class _AppearancePreferencesState extends State<AppearancePreferences> {
                       config.appearance.themeMode = val.first,
                 ),
               ),
+              if(Theme.of(context).brightness == .dark)
+              ListTile(
+                title: Text(localize.darkerMode),
+                trailing: Switch(value: config.appearance.blackerBlack, onChanged: (v) => setState(() => config.appearance.blackerBlack = v)),
+                onTap: () => setState(() => config.appearance.blackerBlack = !config.appearance.blackerBlack),
+              ),
               Divider(),
               ListTile(
                 title: Text(localize.useSystemAccent),

@@ -259,6 +259,7 @@ class SharedFunctions {
     Colors.white.withValues(alpha: .03),
     Theme.of(context).cardColor,
   );
+
   static Future<int> getUserId() async {
     int userid = 0;
     userid = await SharedPreferencesAsync().getInt("userid") ?? 0;

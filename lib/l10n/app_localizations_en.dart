@@ -1508,4 +1508,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get stationRadius =>
       'Radius in meters around the station in which departures are searched';
+
+  @override
+  String get darkerMode => 'Enable darker mode';
 }

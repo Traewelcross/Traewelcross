@@ -439,5 +439,6 @@
             "isCustomDateFormat": true
         }}
     },
-    "stationRadius": "Der Radius in Metern, um die Station, in dem Abfahrten gesucht werden"
+    "stationRadius": "Der Radius in Metern, um die Station, in dem Abfahrten gesucht werden",
+    "darkerMode": "Dunkleren Modus aktivieren"
 }

@@ -784,5 +784,6 @@
       }
     }
   },
-  "stationRadius": "Radius in meters around the station in which departures are searched"
+  "stationRadius": "Radius in meters around the station in which departures are searched",
+  "darkerMode": "Enable darker mode"
 }

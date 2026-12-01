@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 import 'package:dynamic_color/dynamic_color.dart';
+import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_svg/svg.dart';
@@ -95,6 +96,9 @@ class App extends WatchingWidget {
     );
     final themeMode = watchPropertyValue((Config c) => c.appearance.themeMode);
     final fontFamily = watchPropertyValue((Config c) => c.appearance.fontFam);
+    final blackerBlack = watchPropertyValue(
+      (Config c) => c.appearance.blackerBlack,
+    );
     return ChangeNotifierProvider(
       create: (context) => AppState(),
       child: DynamicColorBuilder(
@@ -123,19 +127,33 @@ class App extends WatchingWidget {
               ...GlobalMaterialLocalizations.delegates,
             ],
             supportedLocales: AppLocalizations.supportedLocales,
-            theme: ThemeData(
+            theme: FlexThemeData.light(
               useMaterial3: true,
               colorScheme: lightColorScheme,
               fontFamily: fontFamily == "system" ? null : fontFamily,
               fontFamilyFallback: ["Outfit", "SUSE"],
-              cardColor: getCardColor(lightColorScheme),
+              //cardColor: getCardColor(lightColorScheme),
             ),
-            darkTheme: ThemeData(
+            darkTheme: FlexThemeData.dark(
               useMaterial3: true,
-              colorScheme: darkColorScheme,
+              colorScheme: !blackerBlack ? darkColorScheme : null,
               fontFamily: fontFamily == "system" ? null : fontFamily,
               fontFamilyFallback: ["Outfit", "SUSE"],
-              cardColor: getCardColor(darkColorScheme),
+              darkIsTrueBlack: blackerBlack,
+              colors: blackerBlack
+                  ? .from(
+                      primary: darkColorScheme.primary,
+                      secondary: darkColorScheme.secondary,
+                      tertiary: darkColorScheme.tertiary,
+                      primaryContainer: darkColorScheme.primaryContainer,
+                      secondaryContainer: darkColorScheme.secondaryContainer,
+                      tertiaryContainer: darkColorScheme.tertiaryContainer,
+                      error: darkColorScheme.error,
+                      errorContainer: darkColorScheme.errorContainer,
+                      brightness: .dark,
+                    )
+                  : null,
+              //cardColor: getCardColor(darkColorScheme),
             ),
             themeMode: themeMode,
             home: const AppHome(),

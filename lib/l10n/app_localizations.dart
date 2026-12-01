@@ -2695,6 +2695,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Radius in meters around the station in which departures are searched'**
   String get stationRadius;
+
+  /// No description provided for @darkerMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable darker mode'**
+  String get darkerMode;
 }
 
 class _AppLocalizationsDelegate

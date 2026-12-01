@@ -124,4 +124,12 @@ class AppearanceConfig with ChangeNotifier {
     _selectedPrideFlags = val;
     notifyListeners();
   }
+
+  bool _blackerBlack = false;
+  @JsonKey(defaultValue: false)
+  bool get blackerBlack => _blackerBlack;
+  set blackerBlack(bool val){
+    _blackerBlack = val;
+    notifyListeners();
+  }
 }

@@ -36,7 +36,8 @@ AppearanceConfig _$AppearanceConfigFromJson(Map<String, dynamic> json) =>
           (json['selectedPrideFlags'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
-          [];
+          []
+      ..blackerBlack = json['blackerBlack'] as bool? ?? false;
 
 Map<String, dynamic> _$AppearanceConfigToJson(AppearanceConfig instance) =>
     <String, dynamic>{
@@ -57,6 +58,7 @@ Map<String, dynamic> _$AppearanceConfigToJson(AppearanceConfig instance) =>
         instance.customPrideFlags,
       ),
       'selectedPrideFlags': instance.selectedPrideFlags,
+      'blackerBlack': instance.blackerBlack,
     };
 
 Value? _$JsonConverterFromJson<Json, Value>(
