@@ -26,7 +26,10 @@ Config _$ConfigFromJson(Map<String, dynamic> json) => Config()
       : DialogConfig.fromJson(json['dialog'] as Map<String, dynamic>)
   ..language = json['language'] == null
       ? LanguageConfig()
-      : LanguageConfig.fromJson(json['language'] as Map<String, dynamic>);
+      : LanguageConfig.fromJson(json['language'] as Map<String, dynamic>)
+  ..christmas = json['christmas'] == null
+      ? ChristmasConfig()
+      : ChristmasConfig.fromJson(json['christmas'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$ConfigToJson(Config instance) => <String, dynamic>{
   'appearance': instance.appearance,
@@ -35,4 +38,5 @@ Map<String, dynamic> _$ConfigToJson(Config instance) => <String, dynamic>{
   'notification': instance.notification,
   'dialog': instance.dialog,
   'language': instance.language,
+  'christmas': instance.christmas,
 };

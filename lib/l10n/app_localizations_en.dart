@@ -1511,4 +1511,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get darkerMode => 'Enable darker mode';
+
+  @override
+  String get updateNotify => 'Träwelcross has been updated!';
+
+  @override
+  String get jollyModeActive =>
+      'It\'s the season to be jolly. Configure in settings (including this message).';
+
+  @override
+  String get jollyPreferences => 'Jollyness';
+
+  @override
+  String get jollyLevelQuestion => 'How jolly are you feeling?';
+
+  @override
+  String get jollyLevelGrinch => 'Not jolly at all :(';
+
+  @override
+  String get jollyLevelGrinchSubtitle => 'Will disable all snow';
+
+  @override
+  String get jollyLevelRegular => 'A regular amount of jollyness';
+
+  @override
+  String get jollyLevelRegularSubtitle => 'It snows in the title bar';
+
+  @override
+  String get jollyLevelExtreme => 'Overly jolly';
+
+  @override
+  String get jollyLevelExtremeSubtitle =>
+      'Like regular, but it will also snow in the background.';
+
+  @override
+  String get jollyHideStartup => 'Hide startup message';
+
+  @override
+  String get rateTheApp => 'Rate Träwelcross';
 }

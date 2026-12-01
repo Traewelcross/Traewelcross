@@ -1520,4 +1520,42 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get darkerMode => 'Dunkleren Modus aktivieren';
+
+  @override
+  String get updateNotify => 'Träwelcross wurde geupdatet!';
+
+  @override
+  String get jollyModeActive =>
+      'Es ist Weihnachtszeit. Konfiguriere den Schnee in den Einstellungen (inkl. dieser Nachricht)';
+
+  @override
+  String get jollyPreferences => 'Weihnachtszeit';
+
+  @override
+  String get jollyLevelQuestion => 'Wie weihnachtlich fühlst du dich?';
+
+  @override
+  String get jollyLevelGrinch => 'Gar nicht weihnachtlich :(';
+
+  @override
+  String get jollyLevelGrinchSubtitle => 'Deaktiviert jeglichen Schnee';
+
+  @override
+  String get jollyLevelRegular => 'Durchschnittlich weihnachtlich';
+
+  @override
+  String get jollyLevelRegularSubtitle => 'Es schneit in der Titelzeile';
+
+  @override
+  String get jollyLevelExtreme => 'Überdurchschnittlich weihnachtlich';
+
+  @override
+  String get jollyLevelExtremeSubtitle =>
+      'Wie durchschnittlich, aber es schneit zusätzlich noch im Hintergrund';
+
+  @override
+  String get jollyHideStartup => 'Startnachricht verstecken';
+
+  @override
+  String get rateTheApp => 'Träwelcross bewerten';
 }

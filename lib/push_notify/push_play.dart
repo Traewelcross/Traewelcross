@@ -157,7 +157,7 @@ class PushPlay implements PushApi {
   Future<void> askForReview() async {
     final InAppReview inAppReview = InAppReview.instance;
     if (await inAppReview.isAvailable()) {
-      inAppReview.requestReview();
+      await inAppReview.requestReview();
     }
   }
 }

@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
+import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:traewelcross/components/main_scaffold.dart';
 import 'package:traewelcross/config/config.dart';
+import 'package:traewelcross/dialogs/jolly_toggle.dart';
 import 'package:traewelcross/dialogs/language_switcher.dart';
 import 'package:traewelcross/l10n/app_localizations.dart';
 import 'package:traewelcross/pages/app_info.dart';
@@ -81,6 +83,16 @@ class Preferences extends StatelessWidget {
             ),
             leading: const Icon(Icons.format_paint),
             title: Text(localize.appearance),
+          ),
+          if(getIt<Config>().christmas.active)
+          ListTile(
+            onTap: () => showDialog(
+              context: context,
+              builder: (ctx) => JollyToggle(),
+              barrierDismissible: false,
+            ),
+            leading: const Icon(Symbols.featured_seasonal_and_gifts),
+            title: Text(localize.jollyPreferences),
           ),
           ListTile(
             onTap: () => Navigator.push(

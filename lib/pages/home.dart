@@ -252,6 +252,8 @@ class _HomeState extends State<Home> {
       );
       getIt<Config>().notification.hasMigrated = true;
     }
+    if(!mounted) return;
+    SharedFunctions.sendSnackBar(AppLocalizations.of(context)!.updateNotify);
     // TODO: Display Update SnackBar (give option to view changelog)
   }
 

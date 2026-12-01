@@ -2701,6 +2701,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enable darker mode'**
   String get darkerMode;
+
+  /// No description provided for @updateNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Träwelcross has been updated!'**
+  String get updateNotify;
+
+  /// No description provided for @jollyModeActive.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s the season to be jolly. Configure in settings (including this message).'**
+  String get jollyModeActive;
+
+  /// No description provided for @jollyPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Jollyness'**
+  String get jollyPreferences;
+
+  /// No description provided for @jollyLevelQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How jolly are you feeling?'**
+  String get jollyLevelQuestion;
+
+  /// No description provided for @jollyLevelGrinch.
+  ///
+  /// In en, this message translates to:
+  /// **'Not jolly at all :('**
+  String get jollyLevelGrinch;
+
+  /// No description provided for @jollyLevelGrinchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Will disable all snow'**
+  String get jollyLevelGrinchSubtitle;
+
+  /// No description provided for @jollyLevelRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'A regular amount of jollyness'**
+  String get jollyLevelRegular;
+
+  /// No description provided for @jollyLevelRegularSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It snows in the title bar'**
+  String get jollyLevelRegularSubtitle;
+
+  /// No description provided for @jollyLevelExtreme.
+  ///
+  /// In en, this message translates to:
+  /// **'Overly jolly'**
+  String get jollyLevelExtreme;
+
+  /// No description provided for @jollyLevelExtremeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Like regular, but it will also snow in the background.'**
+  String get jollyLevelExtremeSubtitle;
+
+  /// No description provided for @jollyHideStartup.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide startup message'**
+  String get jollyHideStartup;
+
+  /// No description provided for @rateTheApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Träwelcross'**
+  String get rateTheApp;
 }
 
 class _AppLocalizationsDelegate

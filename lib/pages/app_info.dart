@@ -1,3 +1,4 @@
+import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:traewelcross/components/app_bar_title.dart';
@@ -73,6 +74,15 @@ class AppInfo extends StatelessWidget {
                       },
                       label: Text(localize.viewImprintBtn),
                       icon: const Icon(Icons.privacy_tip),
+                    ),
+                  ),
+                  const Divider(),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: () => InAppReview.instance.openStoreListing(),
+                      label: Text(localize.rateTheApp),
+                      icon: const Icon(Icons.rate_review)
                     ),
                   ),
                   const Spacer(),

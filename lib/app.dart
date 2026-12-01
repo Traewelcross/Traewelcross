@@ -194,6 +194,7 @@ class _AppHomeState extends State<AppHome> {
     super.initState();
     // Schedule the deep link initialization to run after the first frame so we are logged in and can open a restricted status
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      final config = getIt<Config>();
       if (mounted) {
         getIt<DeepLinkService>().init(
           onLoginSuccess: () {
@@ -204,15 +205,18 @@ class _AppHomeState extends State<AppHome> {
           _coldNotificationBootHandler();
         }
         // This technically allows for the user to launch the app 15 times and get asked to rate it without ever logging in but eh, who cares
-        getIt<Config>().misc.launchCount++;
-        if (getIt<Config>().misc.launchCount == 15) {
+        config.misc.launchCount++;
+        if (config.misc.launchCount == 15) {
           globalPushManager.askForReview();
-        } else {}
-        if (getIt<Config>().misc.enableLogging) {
+        }
+        if (config.misc.enableLogging) {
           SharedFunctions.sendSnackBar(
             AppLocalizations.of(context)!.loggingActive,
             duration: .new(seconds: 5),
           );
+        }
+        if(config.christmas.active && !config.christmas.hideStartupMessage){
+          SharedFunctions.sendSnackBar( AppLocalizations.of(context)!.jollyModeActive,duration: .new(seconds: 5),);
         }
       }
     });

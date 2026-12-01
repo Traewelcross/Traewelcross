@@ -785,5 +785,17 @@
     }
   },
   "stationRadius": "Radius in meters around the station in which departures are searched",
-  "darkerMode": "Enable darker mode"
+  "darkerMode": "Enable darker mode",
+  "updateNotify": "Träwelcross has been updated!",
+  "jollyModeActive": "It's the season to be jolly. Configure in settings (including this message).",
+  "jollyPreferences": "Jollyness",
+  "jollyLevelQuestion": "How jolly are you feeling?",
+  "jollyLevelGrinch": "Not jolly at all :(",
+  "jollyLevelGrinchSubtitle": "Will disable all snow",
+  "jollyLevelRegular": "A regular amount of jollyness",
+  "jollyLevelRegularSubtitle": "It snows in the title bar",
+  "jollyLevelExtreme": "Overly jolly",
+  "jollyLevelExtremeSubtitle": "Like regular, but it will also snow in the background.",
+  "jollyHideStartup": "Hide startup message",
+  "rateTheApp": "Rate Träwelcross"
 }

@@ -440,5 +440,17 @@
         }}
     },
     "stationRadius": "Der Radius in Metern, um die Station, in dem Abfahrten gesucht werden",
-    "darkerMode": "Dunkleren Modus aktivieren"
+    "darkerMode": "Dunkleren Modus aktivieren",
+    "updateNotify": "Träwelcross wurde geupdatet!",
+      "jollyModeActive": "Es ist Weihnachtszeit. Konfiguriere den Schnee in den Einstellungen (inkl. dieser Nachricht)",
+  "jollyPreferences": "Weihnachtszeit",
+  "jollyLevelQuestion": "Wie weihnachtlich fühlst du dich?",
+  "jollyLevelGrinch": "Gar nicht weihnachtlich :(",
+  "jollyLevelGrinchSubtitle": "Deaktiviert jeglichen Schnee",
+  "jollyLevelRegular": "Durchschnittlich weihnachtlich",
+  "jollyLevelRegularSubtitle": "Es schneit in der Titelzeile",
+  "jollyLevelExtreme": "Überdurchschnittlich weihnachtlich",
+  "jollyLevelExtremeSubtitle": "Wie durchschnittlich, aber es schneit zusätzlich noch im Hintergrund",
+  "jollyHideStartup": "Startnachricht verstecken",
+  "rateTheApp": "Träwelcross bewerten"
 }

@@ -5,6 +5,7 @@ import 'package:json_annotation/json_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:traewelcross/config/appearance_config.dart';
 import 'package:traewelcross/config/behavior_config.dart';
+import 'package:traewelcross/config/christmas_config.dart';
 import 'package:traewelcross/config/misc_config.dart';
 import 'package:traewelcross/config/notification_config.dart';
 import 'package:traewelcross/config/dialog_config.dart';
@@ -33,6 +34,8 @@ class Config with ChangeNotifier {
   DialogConfig dialog = DialogConfig();
   @JsonKey(defaultValue: LanguageConfig.new)
   LanguageConfig language = LanguageConfig();
+  @JsonKey(defaultValue: ChristmasConfig.new)
+  ChristmasConfig christmas = ChristmasConfig();
 
   void _onConfigChanged() {
     saveCofig();
@@ -61,6 +64,7 @@ class Config with ChangeNotifier {
     notification.removeListener(_onConfigChanged);
     dialog.removeListener(_onConfigChanged);
     language.removeListener(_onConfigChanged);
+    christmas.removeListener(_onConfigChanged);
     super.dispose();
   }
 
@@ -72,6 +76,7 @@ class Config with ChangeNotifier {
     config.notification.addListener(config._onConfigChanged);
     config.dialog.addListener(config._onConfigChanged);
     config.language.addListener(config._onConfigChanged);
+    config.christmas.addListener(config._onConfigChanged);
     return config;
   }
   Map<String, dynamic> toJson() => _$ConfigToJson(this);
