@@ -27,7 +27,7 @@ class RideQuickViewWrapper extends StatefulWidget {
 
   final String? userName;
   final bool? isOTM;
-  final ScrollController? scrollController;
+  final ScrollController scrollController;
   final RideQuickViewWrapperController? controller;
 
   @override
@@ -45,16 +45,19 @@ class _RideQuickViewWrapperState extends State<RideQuickViewWrapper> {
   void initState() {
     super.initState();
     widget.controller?._onRefresh = refresh;
-    SharedPreferencesAsync()
-        .getInt("userid")
-        .then((val) => _userIdAuthUser = val ?? 0);
     _fetchRides();
-    widget.scrollController!.addListener(_onScroll);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      SharedPreferencesAsync()
+          .getInt("userid")
+          .then((val) => setState(() => _userIdAuthUser = val ?? 0));
+    });
+    widget.scrollController.addListener(_onScroll);
   }
 
   @override
   void dispose() {
-    widget.scrollController!.removeListener(_onScroll);
+    widget.scrollController.removeListener(_onScroll);
     super.dispose();
   }
 
@@ -119,19 +122,24 @@ class _RideQuickViewWrapperState extends State<RideQuickViewWrapper> {
       });
       SharedFunctions.handleRequestTimeout(context, _fetchRides);
     } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isLoading = false;
+      });
       return Future.error(e);
     }
   }
 
   void _onScroll() {
     if (widget.isOTM != true &&
-        widget.scrollController!.position.pixels >=
-            widget.scrollController!.position.maxScrollExtent * 0.9 &&
+        widget.scrollController.position.pixels >=
+            widget.scrollController.position.maxScrollExtent * 0.9 &&
         !_isLoading) {
       _fetchRides();
     }
   }
 
+  //TODO: Rework whatever this mess is and add a message if no status is available
   @override
   Widget build(BuildContext context) {
     return SliverList.builder(
@@ -145,7 +153,6 @@ class _RideQuickViewWrapperState extends State<RideQuickViewWrapper> {
             ),
           );
         }
-
         final ride = _userRides[index];
         final currentRideDate = _parseRideDate(ride);
 
@@ -155,9 +162,7 @@ class _RideQuickViewWrapperState extends State<RideQuickViewWrapper> {
         } else {
           final previousRide = _userRides[index - 1];
           final previousRideDate = _parseRideDate(previousRide);
-          if (currentRideDate.day != previousRideDate.day ||
-              currentRideDate.month != previousRideDate.month ||
-              currentRideDate.year != previousRideDate.year) {
+          if (!DateUtils.isSameDay(previousRideDate, currentRideDate)) {
             showDateHeader = true;
           }
         }
@@ -225,7 +230,7 @@ class _RideQuickViewWrapperState extends State<RideQuickViewWrapper> {
               setState(() {
                 _rideDates.remove(ride.id);
                 _userRides.removeWhere((item) => item.id == ride.id);
-                _parseRideDate(ride);
+                //_parseRideDate(ride);
               });
             },
           ),
