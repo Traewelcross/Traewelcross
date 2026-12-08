@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:traewelcross/app.dart';
 import 'package:traewelcross/components/app_bar_title.dart';
+import 'package:traewelcross/components/attribution_layer.dart';
 import "package:traewelcross/components/profile_link_button.dart";
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -21,7 +22,6 @@ import 'package:traewelcross/utils/color_scheme.dart';
 import 'package:traewelcross/utils/pride_flags.dart';
 import 'package:traewelcross/utils/shared.dart';
 import 'package:traewelcross/utils/volume_buttons.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class DetailedRideView extends StatefulWidget {
   const DetailedRideView({
@@ -572,29 +572,7 @@ class MapDisplay extends StatelessWidget {
                 ),
               ],
             ),
-          RichAttributionWidget(
-            attributions: [
-              TextSourceAttribution(
-                "OpenStreetMap",
-                onTap: () => launchUrl(
-                  Uri.parse("https://www.openstreetmap.org/copyright"),
-                ),
-              ),
-              TextSourceAttribution(
-                "Style: CC-BY-SA 2.0",
-                onTap: () => launchUrl(
-                  Uri.parse("http://creativecommons.org/licenses/by-sa/2.0/"),
-                ),
-                prependCopyright: false,
-              ),
-              TextSourceAttribution(
-                "OpenRailwayMap",
-                onTap: () =>
-                    launchUrl(Uri.parse("http://www.openrailwaymap.org/")),
-                prependCopyright: false,
-              ),
-            ],
-          ),
+          const AttributionLayer(),
         ],
       ),
     );

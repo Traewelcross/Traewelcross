@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:traewelcross/components/attribution_layer.dart';
 import 'package:traewelcross/components/color_circle.dart';
 import 'package:traewelcross/components/profile_link_button.dart';
 import 'package:traewelcross/config/config.dart';
@@ -8,7 +9,6 @@ import 'package:traewelcross/l10n/app_localizations.dart';
 import 'package:traewelcross/utils/api_providers/api_models.dart' as models;
 import 'package:traewelcross/utils/ride_info.dart';
 import 'package:traewelcross/utils/shared.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class MapStat extends StatelessWidget {
   const MapStat({super.key, required this.rides, this.footer});
@@ -72,23 +72,7 @@ class MapStat extends StatelessWidget {
                       );
                     }).toList(),
                   ),
-                RichAttributionWidget(
-                  attributions: [
-                    TextSourceAttribution(
-                      "OpenStreetMap",
-                      onTap: () => launchUrl(
-                        Uri.parse("https://www.openstreetmap.org/copyright"),
-                      ),
-                    ),
-                    TextSourceAttribution(
-                      "OpenRailwayMap",
-                      onTap: () => launchUrl(
-                        Uri.parse("http://www.openrailwaymap.org/"),
-                      ),
-                      prependCopyright: false,
-                    ),
-                  ],
-                ),
+                const AttributionLayer()
               ],
             ),
           ),
