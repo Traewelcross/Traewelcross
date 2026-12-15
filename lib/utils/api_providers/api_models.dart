@@ -230,6 +230,24 @@ class Operator {
   Map<String, dynamic> toJson() => _$OperatorToJson(this);
 }
 
+//TODO: Remove this once every API response returns Operator without numeric id
+@JsonSerializable(fieldRename: .none)
+class OperatorV2 {
+  final String type;
+  final String id;
+  final String name;
+  final List<OperatorIdentifier>? identifiers;
+  const OperatorV2({
+    required this.type,
+    required this.id,
+    required this.name,
+    required this.identifiers,
+  });
+  factory OperatorV2.fromJson(Map<String, dynamic> json) =>
+      _$OperatorV2FromJson(json);
+  Map<String, dynamic> toJson() => _$OperatorV2ToJson(this);
+}
+
 @JsonSerializable(fieldRename: .none)
 class DataSource {
   final String id;

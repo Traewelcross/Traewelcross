@@ -240,6 +240,23 @@ Map<String, dynamic> _$OperatorToJson(Operator instance) => <String, dynamic>{
   'identifiers': instance.identifiers,
 };
 
+OperatorV2 _$OperatorV2FromJson(Map<String, dynamic> json) => OperatorV2(
+  type: json['type'] as String,
+  id: json['id'] as String,
+  name: json['name'] as String,
+  identifiers: (json['identifiers'] as List<dynamic>?)
+      ?.map((e) => OperatorIdentifier.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$OperatorV2ToJson(OperatorV2 instance) =>
+    <String, dynamic>{
+      'type': instance.type,
+      'id': instance.id,
+      'name': instance.name,
+      'identifiers': instance.identifiers,
+    };
+
 DataSource _$DataSourceFromJson(Map<String, dynamic> json) => DataSource(
   id: json['id'] as String,
   attribution: json['attribution'] as String,

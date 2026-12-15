@@ -15,7 +15,7 @@ Ticket _$TicketFromJson(Map<String, dynamic> json) => Ticket(
   begin: json['begin'] == null ? null : DateTime.parse(json['begin'] as String),
   operator: json['operator'] == null
       ? null
-      : Operator.fromJson(json['operator'] as Map<String, dynamic>),
+      : OperatorV2.fromJson(json['operator'] as Map<String, dynamic>),
   format: $enumDecode(
     _$BarcodeFormatEnumMap,
     _readBarcodeFormat(json, 'format'),

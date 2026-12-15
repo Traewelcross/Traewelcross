@@ -50,9 +50,9 @@ class _AddTicketState extends State<AddTicket> {
     });
   }
 
-  late Iterable<Operator> _lastOptions = <Operator>[];
-  Future<Iterable<Operator>> _searchOperators(String query) async {
-    List<Operator> response = await getIt<ApiService>().operator
+  late Iterable<OperatorV2> _lastOptions = <OperatorV2>[];
+  Future<Iterable<OperatorV2>> _searchOperators(String query) async {
+    List<OperatorV2> response = await getIt<ApiService>().operator
         .autocompleteOperator(query);
     return response;
   }
@@ -242,14 +242,14 @@ class _AddTicketState extends State<AddTicket> {
                     watermark: localize.ticketAddOptionalDataValidEnd,
                     showNow: false,
                   ),
-                  Autocomplete<Operator>(
+                  Autocomplete<OperatorV2>(
                     optionsBuilder: (textEditValue) {
                       final query = textEditValue.text;
                       if (query.isEmpty) {
                         _lastOptions = [];
-                        return const Iterable<Operator>.empty();
+                        return const Iterable<OperatorV2>.empty();
                       }
-                      final completer = Completer<Iterable<Operator>>();
+                      final completer = Completer<Iterable<OperatorV2>>();
                       EasyDebounce.debounce(
                         'se_op_tick',
                         const Duration(milliseconds: 400),

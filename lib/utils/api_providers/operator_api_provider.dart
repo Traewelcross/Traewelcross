@@ -7,12 +7,12 @@ class OperatorApiProvider {
   final ApiService _api;
   OperatorApiProvider(this._api);
 
-  Future<List<Operator>> autocompleteOperator(String query) async {
-    final response = await _api.request("/operators?query=$query", .GET);
+  Future<List<OperatorV2>> autocompleteOperator(String query) async {
+    final response = await _api.request("/operators?query=$query", .GET, version: .v2);
     if (response.statusCode == 200) {
       final List<dynamic> jsonData = jsonDecode(response.body)["data"];
-      final List<Operator> operators = jsonData
-          .map((o) => Operator.fromJson(o as Map<String, dynamic>))
+      final List<OperatorV2> operators = jsonData
+          .map((o) => OperatorV2.fromJson(o as Map<String, dynamic>))
           .toList();
       return operators;
     }

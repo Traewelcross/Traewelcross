@@ -23,8 +23,8 @@ class TripCreation extends StatefulWidget {
 }
 
 class _TripCreationState extends State<TripCreation> {
-  Future<Iterable<Operator>> _searchOperators(String query) async {
-    List<Operator> response = await getIt<ApiService>().operator
+  Future<Iterable<OperatorV2>> _searchOperators(String query) async {
+    List<OperatorV2> response = await getIt<ApiService>().operator
         .autocompleteOperator(query);
     return response;
   }
@@ -98,7 +98,7 @@ class _TripCreationState extends State<TripCreation> {
   }
 
   TripDraft tD = .new(category: .express);
-  late Iterable<Operator> _lastOptions = <Operator>[];
+  late Iterable<OperatorV2> _lastOptions = <OperatorV2>[];
   List<StopoverDraft> stopovers = [];
   StopoverDraft originStop = .new(stationId: -1, name: "", departure: "");
   StopoverDraft destinationStop = .new(stationId: -1, name: "", departure: "");
@@ -224,14 +224,14 @@ class _TripCreationState extends State<TripCreation> {
                     controller: journeyNumber,
                   ),
                   const Divider(),
-                  Autocomplete<Operator>(
+                  Autocomplete<OperatorV2>(
                     optionsBuilder: (textEditValue) {
                       final query = textEditValue.text;
                       if (query.isEmpty) {
                         _lastOptions = [];
-                        return const Iterable<Operator>.empty();
+                        return const Iterable<OperatorV2>.empty();
                       }
-                      final completer = Completer<Iterable<Operator>>();
+                      final completer = Completer<Iterable<OperatorV2>>();
                       EasyDebounce.debounce(
                         'se_op',
                         const Duration(milliseconds: 400),
@@ -253,7 +253,7 @@ class _TripCreationState extends State<TripCreation> {
                       return completer.future;
                     },
                     displayStringForOption: (o) => o.name,
-                    onSelected: (o) => tD.operatorId = o.uuid,
+                    onSelected: (o) => tD.operatorId = o.id,
                     fieldViewBuilder: (ctx, textEditC, focusN, onFieldSubmit) {
                       return TextFormField(
                         controller: textEditC,

@@ -7,6 +7,7 @@ import 'package:oauth2/oauth2.dart' as oauth2;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:traewelcross/config/config.dart';
+import 'package:traewelcross/enums/api_version.dart';
 import 'package:traewelcross/enums/error_type.dart';
 import 'package:traewelcross/enums/http_request_types.dart';
 import 'package:traewelcross/utils/api_providers/mastodon_api_provider.dart';
@@ -29,7 +30,7 @@ import 'package:traewelcross/utils/api_providers/operator_api_provider.dart';
 class UnavailableException implements Exception {}
 
 class ApiService {
-  static const String _baseURL = "https://traewelling.de/api/v1";
+  static const String _baseURL = "https://traewelling.de/api";
   static const int _timeoutDuration = 25;
   final AuthService _authService;
   DateTime _lastRequest = DateTime.now();
@@ -84,6 +85,7 @@ class ApiService {
     Map<String, String>? headers,
     Object? body,
     Encoding? encoding,
+    ApiVersion version = .v1,
   }) async {
     final requesthash = url.hashCode + type.hashCode;
     headers ??= {};
@@ -94,7 +96,7 @@ class ApiService {
     });
     final logger = getIt<Logger>();
     logger.i(
-      "($requesthash) Trying to request $url with method ${type.toString()}",
+      "($requesthash) Trying to request ${SharedFunctions.concatUri([_baseURL, version.value, url])} with method ${type.toString()}",
     );
     if (getIt<Config>().misc.logBody) {
       logger.i("($requesthash) Body for this request is: $body");
@@ -117,13 +119,16 @@ class ApiService {
     switch (type) {
       case HttpRequestTypes.GET:
         res = await client
-            .get(SharedFunctions.concatUri([_baseURL, url]), headers: headers)
+            .get(
+              SharedFunctions.concatUri([_baseURL, version.value, url]),
+              headers: headers,
+            )
             .timeout(Duration(seconds: _timeoutDuration));
         break;
       case HttpRequestTypes.PUT:
         res = await client
             .put(
-              SharedFunctions.concatUri([_baseURL, url]),
+              SharedFunctions.concatUri([_baseURL, version.value, url]),
               headers: headers,
               body: body,
               encoding: encoding,
@@ -133,7 +138,7 @@ class ApiService {
       case HttpRequestTypes.POST:
         res = await client
             .post(
-              SharedFunctions.concatUri([_baseURL, url]),
+              SharedFunctions.concatUri([_baseURL, version.value, url]),
               headers: headers,
               body: body,
               encoding: encoding,
@@ -143,7 +148,7 @@ class ApiService {
       case HttpRequestTypes.DELETE:
         res = await client
             .delete(
-              SharedFunctions.concatUri([_baseURL, url]),
+              SharedFunctions.concatUri([_baseURL, version.value, url]),
               headers: headers,
               body: body,
               encoding: encoding,
@@ -189,7 +194,13 @@ class ApiService {
     try {
       //TODO: Remove WebHook
       push.unregisterDevice(client);
-      await client?.post(SharedFunctions.concatUri([_baseURL, "/auth/logout"]));
+      await client?.post(
+        SharedFunctions.concatUri([
+          _baseURL,
+          ApiVersion.v1.value,
+          "/auth/logout",
+        ]),
+      );
     } finally {
       //SharedPreferencesAsync().clear();
       await _authService.logout();

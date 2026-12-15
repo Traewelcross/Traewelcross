@@ -29,7 +29,7 @@ class Ticket {
   Uint8List data;
   DateTime? expire;
   DateTime? begin;
-  Operator? operator;
+  OperatorV2? operator;
   // int or BarcodeFormat
   @JsonKey(readValue: _readBarcodeFormat, unknownEnumValue: BarcodeFormat.aztec)
   BarcodeFormat format;
