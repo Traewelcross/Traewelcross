@@ -654,7 +654,14 @@ class _AlertsState extends State<Alerts> {
                     )
                     .title,
                 type: alert.type,
-                url: alert.url,
+                url: alert.url ?? alert.translations
+                    .firstWhere(
+                      (e) =>
+                          e.locale ==
+                          Localizations.localeOf(context).languageCode,
+                      orElse: () => alert.translations.first,
+                    )
+                    .url,
               );
             },
           );
