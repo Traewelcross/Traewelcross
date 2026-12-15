@@ -456,5 +456,9 @@
   "shareDialogTitle": "Teile deine Reise",
   "shareDialogImageHint": "Obwohl das Bild hier etwas kleiner angezeigt wird, wird es beim Teilen eine normale Größe haben",
   "shareDialogTextOnly": "Nur Text teilen",
-  "shareDialogPicture": "Bild und Text"
+  "shareDialogPicture": "Bild und Text",
+    "sharePreference": "Wie sollen Reisen geteilt werden?",
+  "sharePrefAsk": "Immer fragen",
+  "sharePrefImage": "Immer als Bild",
+  "sharePrefText": "Immer als Text"
 }

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:traewelcross/enums/share_behavior.dart';
 
 part 'behavior_config.g.dart';
 
@@ -143,6 +144,14 @@ class BehaviorConfig with ChangeNotifier {
   bool get showLikeButtonForOwnRides => _showLikeButtonForOwnRides;
   set showLikeButtonForOwnRides(bool val) {
     _showLikeButtonForOwnRides = val;
+    notifyListeners();
+  }
+
+  ShareBehavior _shareBehavior = .ask;
+  @JsonKey(defaultValue: ShareBehavior.ask)
+  ShareBehavior get shareBehavior => _shareBehavior;
+  set shareBehavior(ShareBehavior val){
+    _shareBehavior = val;
     notifyListeners();
   }
 }

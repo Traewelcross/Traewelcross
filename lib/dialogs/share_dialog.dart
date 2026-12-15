@@ -17,8 +17,9 @@ import "package:path/path.dart" as path;
 */
 
 class ShareDialog extends StatelessWidget {
-  const ShareDialog({super.key, required this.image, required this.id});
+  const ShareDialog({super.key, required this.image, required this.id, required this.immediateShare});
   final String id;
+  final bool immediateShare;
   final Future<Uint8List?> image;
   void _saveAndShare(BuildContext ctx) async {
     final img = await image;
@@ -59,6 +60,9 @@ class ShareDialog extends StatelessWidget {
             );
           }
           if (data.connectionState == .done) {
+            if(immediateShare){
+              _saveAndShare(ctx);
+            }
             return Column(
               mainAxisSize: .min,
               children: [

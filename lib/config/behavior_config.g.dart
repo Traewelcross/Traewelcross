@@ -25,7 +25,10 @@ BehaviorConfig _$BehaviorConfigFromJson(
   ..systemTimeDeviation = (json['systemTimeDeviation'] as num?)?.toInt() ?? -3
   ..hideTicketButton = json['hideTicketButton'] as bool? ?? false
   ..showLikeButtonForOwnRides =
-      json['showLikeButtonForOwnRides'] as bool? ?? true;
+      json['showLikeButtonForOwnRides'] as bool? ?? true
+  ..shareBehavior =
+      $enumDecodeNullable(_$ShareBehaviorEnumMap, json['shareBehavior']) ??
+      ShareBehavior.ask;
 
 Map<String, dynamic> _$BehaviorConfigToJson(BehaviorConfig instance) =>
     <String, dynamic>{
@@ -43,4 +46,11 @@ Map<String, dynamic> _$BehaviorConfigToJson(BehaviorConfig instance) =>
       'systemTimeDeviation': instance.systemTimeDeviation,
       'hideTicketButton': instance.hideTicketButton,
       'showLikeButtonForOwnRides': instance.showLikeButtonForOwnRides,
+      'shareBehavior': _$ShareBehaviorEnumMap[instance.shareBehavior]!,
     };
+
+const _$ShareBehaviorEnumMap = {
+  ShareBehavior.image: 'image',
+  ShareBehavior.text: 'text',
+  ShareBehavior.ask: 'ask',
+};

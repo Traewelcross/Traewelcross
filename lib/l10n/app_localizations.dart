@@ -2794,6 +2794,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Text and Image'**
   String get shareDialogPicture;
+
+  /// No description provided for @sharePreference.
+  ///
+  /// In en, this message translates to:
+  /// **'How should journeys be shared?'**
+  String get sharePreference;
+
+  /// No description provided for @sharePrefAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Always ask'**
+  String get sharePrefAsk;
+
+  /// No description provided for @sharePrefImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Always as image'**
+  String get sharePrefImage;
+
+  /// No description provided for @sharePrefText.
+  ///
+  /// In en, this message translates to:
+  /// **'Always as text'**
+  String get sharePrefText;
 }
 
 class _AppLocalizationsDelegate

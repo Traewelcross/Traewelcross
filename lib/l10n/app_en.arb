@@ -801,5 +801,9 @@
   "shareDialogTitle": "Share your journey",
   "shareDialogImageHint": "Even though the image may look small in this preview, it will have a regular viewing size when sharing",
   "shareDialogTextOnly": "Text only",
-  "shareDialogPicture": "Text and Image"
+  "shareDialogPicture": "Text and Image",
+  "sharePreference": "How should journeys be shared?",
+  "sharePrefAsk": "Always ask",
+  "sharePrefImage": "Always as image",
+  "sharePrefText": "Always as text"
 }

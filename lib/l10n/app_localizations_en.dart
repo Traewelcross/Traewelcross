@@ -1562,4 +1562,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareDialogPicture => 'Text and Image';
+
+  @override
+  String get sharePreference => 'How should journeys be shared?';
+
+  @override
+  String get sharePrefAsk => 'Always ask';
+
+  @override
+  String get sharePrefImage => 'Always as image';
+
+  @override
+  String get sharePrefText => 'Always as text';
 }

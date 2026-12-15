@@ -4,6 +4,7 @@ import 'package:traewelcross/config/config.dart';
 import 'package:traewelcross/dialogs/default_text.dart';
 import 'package:traewelcross/dialogs/system_time_override.dart';
 import 'package:traewelcross/dialogs/time_deviation.dart';
+import 'package:traewelcross/enums/share_behavior.dart';
 import 'package:traewelcross/l10n/app_localizations.dart';
 import 'package:traewelcross/utils/shared.dart';
 
@@ -129,7 +130,7 @@ class _BehaviorPreferencesState extends State<BehaviorPreferences> {
                 divisions: ((1000 - 50) ~/ 10),
               ),
             ),
-
+          Divider(),
           ListTile(
             onTap: () => setState(() {
               config.behavior.showActiveRideCard =
@@ -173,6 +174,31 @@ class _BehaviorPreferencesState extends State<BehaviorPreferences> {
               }),
             ),
           ),
+          Divider(),
+          ListTile(title: Text(localize.sharePreference)),
+          RadioGroup<ShareBehavior>(
+            groupValue: config.behavior.shareBehavior,
+            onChanged: (value) => setState(() {
+              config.behavior.shareBehavior = value!;
+            }),
+            child: Column(
+              children: [
+                RadioListTile<ShareBehavior>(
+                  value: .ask,
+                  title: Text(localize.sharePrefAsk),
+                ),
+                RadioListTile<ShareBehavior>(
+                  value: .image,
+                  title: Text(localize.sharePrefImage),
+                ),
+                RadioListTile<ShareBehavior>(
+                  value: .text,
+                  title: Text(localize.sharePrefText),
+                ),
+              ],
+            ),
+          ),
+          Divider()
         ],
       ),
     );

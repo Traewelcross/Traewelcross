@@ -1560,15 +1560,27 @@ class AppLocalizationsDe extends AppLocalizations {
   String get rateTheApp => 'Träwelcross bewerten';
 
   @override
-  String get shareDialogTitle => 'Share your journey';
+  String get shareDialogTitle => 'Teile deine Reise';
 
   @override
   String get shareDialogImageHint =>
-      'Even though the image may look small in this preview, it will have a regular viewing size when sharing';
+      'Obwohl das Bild hier etwas kleiner angezeigt wird, wird es beim Teilen eine normale Größe haben';
 
   @override
-  String get shareDialogTextOnly => 'Text only';
+  String get shareDialogTextOnly => 'Nur Text teilen';
 
   @override
-  String get shareDialogPicture => 'Text and Image';
+  String get shareDialogPicture => 'Bild und Text';
+
+  @override
+  String get sharePreference => 'Wie sollen Reisen geteilt werden?';
+
+  @override
+  String get sharePrefAsk => 'Immer fragen';
+
+  @override
+  String get sharePrefImage => 'Immer als Bild';
+
+  @override
+  String get sharePrefText => 'Immer als Text';
 }

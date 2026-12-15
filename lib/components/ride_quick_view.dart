@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:screenshot/screenshot.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:traewelcross/app.dart';
 import 'package:traewelcross/components/app_bar_title.dart';
 import 'package:traewelcross/components/cancel_chip.dart';
@@ -457,10 +458,15 @@ class _RideQuickViewState extends State<RideQuickView> {
   }
 
   void _shareRide() {
+    final sb = getIt<Config>().behavior.shareBehavior;
+    if(sb == .text){
+      SharePlus.instance.share(.new(text: "https://traewelling.de/status/${_rideData.id} #Träwelling"));
+      return;
+    }
     showDialog(
       context: context,
       builder: (ctx) =>
-          ShareDialog(id: this._rideData.id.toString(), image: _createImage()),
+          ShareDialog(id: this._rideData.id.toString(), image: _createImage(), immediateShare: sb == .image,),
     );
   }
 
