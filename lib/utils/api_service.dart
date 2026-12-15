@@ -116,6 +116,8 @@ class ApiService {
       throw Future.error("User is not authenticated.");
     }
     late http.Response res;
+    try{
+
     switch (type) {
       case HttpRequestTypes.GET:
         res = await client
@@ -155,6 +157,9 @@ class ApiService {
             )
             .timeout(Duration(seconds: _timeoutDuration));
         break;
+    }
+    } catch (e, st){
+      logger.e("($requesthash) The request for $url failed!",error: e, stackTrace: st);
     }
     logger.i(
       "($requesthash) The request for $url finished with ${res.statusCode}.",
