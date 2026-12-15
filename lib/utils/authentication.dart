@@ -82,7 +82,12 @@ class AuthService {
   }
 
   Future<oauth2.Credentials?> _loadCredentials() async {
-    final jsonCredentials = await _secureStorage.read(key: _credentialsKey);
+    String? jsonCredentials;
+    try {
+      jsonCredentials = await _secureStorage.read(key: _credentialsKey);
+    } catch (e, st){
+      getIt<Logger>().e("Couldn't load credentials", error: e, stackTrace: st);
+    }
     if (jsonCredentials != null) {
       try {
         return oauth2.Credentials.fromJson(json.decode(jsonCredentials));
