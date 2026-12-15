@@ -452,5 +452,9 @@
   "jollyLevelExtreme": "Überdurchschnittlich weihnachtlich",
   "jollyLevelExtremeSubtitle": "Wie durchschnittlich, aber es schneit zusätzlich noch im Hintergrund",
   "jollyHideStartup": "Startnachricht verstecken",
-  "rateTheApp": "Träwelcross bewerten"
+  "rateTheApp": "Träwelcross bewerten",
+  "shareDialogTitle": "Teile deine Reise",
+  "shareDialogImageHint": "Obwohl das Bild hier etwas kleiner angezeigt wird, wird es beim Teilen eine normale Größe haben",
+  "shareDialogTextOnly": "Nur Text teilen",
+  "shareDialogPicture": "Bild und Text"
 }

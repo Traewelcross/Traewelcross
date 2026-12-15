@@ -1377,6 +1377,15 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.3.0"
+  screenshot:
+    dependency: "direct main"
+    description:
+      path: "."
+      ref: master
+      resolved-ref: "7eeafaee6aff75f449dee323b72fea781b72f785"
+      url: "https://github.com/Traewelcross/screenshot"
+    source: git
+    version: "3.0.0"
   share_plus:
     dependency: "direct main"
     description:

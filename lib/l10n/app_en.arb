@@ -797,5 +797,9 @@
   "jollyLevelExtreme": "Overly jolly",
   "jollyLevelExtremeSubtitle": "Like regular, but it will also snow in the background.",
   "jollyHideStartup": "Hide startup message",
-  "rateTheApp": "Rate Träwelcross"
+  "rateTheApp": "Rate Träwelcross",
+  "shareDialogTitle": "Share your journey",
+  "shareDialogImageHint": "Even though the image may look small in this preview, it will have a regular viewing size when sharing",
+  "shareDialogTextOnly": "Text only",
+  "shareDialogPicture": "Text and Image"
 }

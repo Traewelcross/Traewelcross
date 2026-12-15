@@ -709,11 +709,13 @@ class HomeTitle extends WatchingWidget {
 }
 
 class TraewelcrossLogo extends StatelessWidget {
-  const TraewelcrossLogo({super.key, required this.value});
+  const TraewelcrossLogo({super.key, required this.value, this.style, this.width});
   final double value;
-
+  final TextStyle? style;
+  final double? width;
   @override
   Widget build(BuildContext context) {
+  final defaultStyle = TextStyle(color: Theme.of(context).colorScheme.primary);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -721,7 +723,7 @@ class TraewelcrossLogo extends StatelessWidget {
           "icons/raw_icon.svg",
           // ignore: deprecated_member_use
           color: Theme.of(context).colorScheme.primary,
-          width: 24,
+          width: width ?? 24,
         ),
         SizedBox(width: 8 * value),
         ClipRect(
@@ -732,7 +734,7 @@ class TraewelcrossLogo extends StatelessWidget {
               opacity: value,
               child: Text(
                 "Träwelcross",
-                style: TextStyle(color: Theme.of(context).colorScheme.primary),
+                style: defaultStyle.merge(style),
               ),
             ),
           ),

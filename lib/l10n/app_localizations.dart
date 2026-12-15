@@ -2770,6 +2770,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rate Träwelcross'**
   String get rateTheApp;
+
+  /// No description provided for @shareDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your journey'**
+  String get shareDialogTitle;
+
+  /// No description provided for @shareDialogImageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Even though the image may look small in this preview, it will have a regular viewing size when sharing'**
+  String get shareDialogImageHint;
+
+  /// No description provided for @shareDialogTextOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Text only'**
+  String get shareDialogTextOnly;
+
+  /// No description provided for @shareDialogPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Text and Image'**
+  String get shareDialogPicture;
 }
 
 class _AppLocalizationsDelegate

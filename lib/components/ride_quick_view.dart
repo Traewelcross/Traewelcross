@@ -1,9 +1,11 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
-import 'package:share_plus/share_plus.dart';
+import 'package:screenshot/screenshot.dart';
+import 'package:traewelcross/app.dart';
 import 'package:traewelcross/components/app_bar_title.dart';
 import 'package:traewelcross/components/cancel_chip.dart';
 import 'package:traewelcross/components/main_scaffold.dart';
@@ -14,6 +16,7 @@ import 'package:traewelcross/components/ride_icon_tag.dart';
 import 'package:traewelcross/components/status_tags.dart';
 import 'package:traewelcross/components/time_progress.dart';
 import 'package:traewelcross/config/config.dart';
+import 'package:traewelcross/dialogs/share_dialog.dart';
 import 'package:traewelcross/pages/detailed_ride_view.dart';
 import 'package:traewelcross/pages/checkin/checkin.dart';
 import 'package:traewelcross/l10n/app_localizations.dart';
@@ -40,6 +43,7 @@ class RideQuickView extends StatefulWidget {
     this.likeCallback,
     this.onDelete,
     this.onUpdate,
+    this.isScreenshot = false,
   });
   final Status rideData;
   final int authUserId;
@@ -47,6 +51,7 @@ class RideQuickView extends StatefulWidget {
   final Function()? likeCallback;
   final Function()? onDelete;
   final ValueChanged<Status>? onUpdate;
+  final bool isScreenshot;
   @override
   State<RideQuickView> createState() => _RideQuickViewState();
 }
@@ -72,6 +77,8 @@ class _RideQuickViewState extends State<RideQuickView> {
   DateTime? _destinationTime;
   DateTime? _destinationPlannedTime;
   bool _destinationHasTimeDifference = false;
+  final GlobalKey _key = GlobalKey();
+  ScreenshotController sCtrl = .new();
 
   @override
   void initState() {
@@ -415,11 +422,45 @@ class _RideQuickViewState extends State<RideQuickView> {
     }
   }
 
-  void _shareRide() {
-    SharePlus.instance.share(
-      ShareParams(
-        text: "https://traewelling.de/status/${_rideData.id} #Träwelling",
+  Future<Uint8List?> _createImage() async {
+    /*RenderRepaintBoundary boundary =
+        _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+    final img = await boundary.toImage(pixelRatio: 1.5);
+    ByteData? bD = await img.toByteData(format: .png);
+    Uint8List png = bD!.buffer.asUint8List();
+    if (!mounted) return null;*/
+    final c = ScreenshotController();
+    final png = await c.captureFromWidget(
+      Localizations.override(
+        context: context,
+        child: UnconstrainedBox(
+          alignment: .topLeft,
+          child: Overlay(
+            alwaysSizeToContent: true,
+            initialEntries: [
+              OverlayEntry(
+                canSizeOverlay: true,
+                builder: (ctx) => SizedBox(
+                  width: 600,
+                  child: RideQuickView(rideData: this._rideData, authUserId: 0, isScreenshot: true,),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
+      context: context,
+      targetSize: Size(600, .infinity),
+      pixelRatio: 2,
+    );
+    return png;
+  }
+
+  void _shareRide() {
+    showDialog(
+      context: context,
+      builder: (ctx) =>
+          ShareDialog(id: this._rideData.id.toString(), image: _createImage()),
     );
   }
 
@@ -554,203 +595,289 @@ class _RideQuickViewState extends State<RideQuickView> {
     final theme = _cachedTheme ?? Theme.of(context);
     final dfHm = DateFormat.Hm(Localizations.localeOf(context).languageCode);
 
-    return Theme(
-      data: theme,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Card(
-            child: InkWell(
-              hoverColor: Colors.transparent,
-              onTap: (widget.detailedView == true)
-                  ? null
-                  : () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => DetailedRideView(
-                            rideData: _rideData,
-                            authUserId: widget.authUserId,
+    return RepaintBoundary(
+      key: _key,
+      child: Theme(
+        data: theme,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Card(
+              child: InkWell(
+                hoverColor: Colors.transparent,
+                onTap: (widget.detailedView == true)
+                    ? null
+                    : () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => DetailedRideView(
+                              rideData: _rideData,
+                              authUserId: widget.authUserId,
+                            ),
                           ),
-                        ),
-                      );
-                    },
-              onDoubleTap: !_rideData.liked
-                  ? (_isAuthUser()
-                        ? (getIt<Config>().behavior.showLikeButtonForOwnRides
-                              ? _updateLikes
-                              : null)
-                        : _updateLikes)
-                  : null,
-              borderRadius: const BorderRadius.all(Radius.circular(12)),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _StationText(
-                      stopover: _rideData.checkin.origin,
-                      time: _originTime!,
-                      plannedTime: _originPlannedTime,
-                      hasTimeDifference: _originHasTimeDifference,
-                      manualArrival: null,
-                      manualDeparture: _rideData.checkin.manualDeparture,
-                      isDestination: false,
-                      onUpdateTime: _updateTime,
-                      isAuthUser: _isAuthUser(),
-                    ),
-                    Card(
-                      surfaceTintColor: _tintColor,
-                      child: LayoutBuilder(
-                        builder: (ctx, constraints) {
-                          return SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: ConstrainedBox(
-                              constraints: BoxConstraints(
-                                minWidth: constraints.maxWidth,
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(12),
-                                child: Row(
-                                  children: [
-                                    const Icon(Icons.info_outline),
-                                    const SizedBox(
-                                      height: 24,
-                                      child: VerticalDivider(),
-                                    ),
-                                    RideIconTag(
-                                      iconInfo: RideIconTagInfo(
-                                        category: _rideData.checkin.category,
-                                        width: 24,
-                                        lineName: _rideData.checkin.lineName,
-                                        operatorIdentifier:
-                                            _rideData.checkin.operator?.name,
-                                        routeColor:
-                                            SharedFunctions.tryParseColor(
-                                              _rideData.checkin.routeColor,
-                                            ),
-                                        routeTextColor:
-                                            SharedFunctions.tryParseColor(
-                                              _rideData.checkin.routeTextColor,
-                                            ),
+                        );
+                      },
+                onDoubleTap: !_rideData.liked
+                    ? (_isAuthUser()
+                          ? (getIt<Config>().behavior.showLikeButtonForOwnRides
+                                ? _updateLikes
+                                : null)
+                          : _updateLikes)
+                    : null,
+                borderRadius: const BorderRadius.all(Radius.circular(12)),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _StationText(
+                        stopover: _rideData.checkin.origin,
+                        time: _originTime!,
+                        plannedTime: _originPlannedTime,
+                        hasTimeDifference: _originHasTimeDifference,
+                        manualArrival: null,
+                        manualDeparture: _rideData.checkin.manualDeparture,
+                        isDestination: false,
+                        onUpdateTime: _updateTime,
+                        isAuthUser: _isAuthUser(),
+                      ),
+                      Card(
+                        surfaceTintColor: _tintColor,
+                        child: LayoutBuilder(
+                          builder: (ctx, constraints) {
+                            return SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  minWidth: constraints.maxWidth,
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(12),
+                                  child: Row(
+                                    children: [
+                                      const Icon(Icons.info_outline),
+                                      const SizedBox(
+                                        height: 24,
+                                        child: VerticalDivider(),
                                       ),
-                                    ),
-                                    const SizedBox(
-                                      height: 20,
-                                      child: VerticalDivider(),
-                                    ),
-                                    const Icon(Icons.timer_outlined),
-                                    const SizedBox(width: 4),
-                                    Text(_durationString),
-                                    const SizedBox(
-                                      height: 20,
-                                      child: VerticalDivider(),
-                                    ),
-                                    const Icon(Symbols.distance),
-                                    const SizedBox(width: 4),
-                                    Tooltip(
-                                      message:
-                                          "${_rideData.checkin.distance.toString()} m",
-                                      triggerMode: .tap,
-                                      child: Text(_distanceString),
-                                    ),
-                                    const SizedBox(
-                                      height: 20,
-                                      child: VerticalDivider(),
-                                    ),
-                                    const Icon(Icons.speed),
-                                    const SizedBox(width: 4),
-                                    Text(_averageSpeedString),
-                                    const SizedBox(
-                                      height: 20,
-                                      child: VerticalDivider(),
-                                    ),
-                                    switch (_rideData.business) {
-                                      .private => const Icon(Icons.home),
-                                      .business => const Icon(Icons.work),
-                                      .commute => const Icon(Icons.home_work),
-                                    },
-                                    if (_rideData.event != null) ...[
+                                      RideIconTag(
+                                        iconInfo: RideIconTagInfo(
+                                          category: _rideData.checkin.category,
+                                          width: 24,
+                                          lineName: _rideData.checkin.lineName,
+                                          operatorIdentifier:
+                                              _rideData.checkin.operator?.name,
+                                          routeColor:
+                                              SharedFunctions.tryParseColor(
+                                                _rideData.checkin.routeColor,
+                                              ),
+                                          routeTextColor:
+                                              SharedFunctions.tryParseColor(
+                                                _rideData
+                                                    .checkin
+                                                    .routeTextColor,
+                                              ),
+                                        ),
+                                      ),
                                       const SizedBox(
                                         height: 20,
                                         child: VerticalDivider(),
                                       ),
-                                      const Icon(Icons.calendar_month),
+                                      const Icon(Icons.timer_outlined),
                                       const SizedBox(width: 4),
-                                      Text(_rideData.event!.name),
+                                      Text(_durationString),
+                                      const SizedBox(
+                                        height: 20,
+                                        child: VerticalDivider(),
+                                      ),
+                                      const Icon(Symbols.distance),
+                                      const SizedBox(width: 4),
+                                      Tooltip(
+                                        message:
+                                            "${_rideData.checkin.distance.toString()} m",
+                                        triggerMode: .tap,
+                                        child: Text(_distanceString),
+                                      ),
+                                      const SizedBox(
+                                        height: 20,
+                                        child: VerticalDivider(),
+                                      ),
+                                      const Icon(Icons.speed),
+                                      const SizedBox(width: 4),
+                                      Text(_averageSpeedString),
+                                      const SizedBox(
+                                        height: 20,
+                                        child: VerticalDivider(),
+                                      ),
+                                      switch (_rideData.business) {
+                                        .private => const Icon(Icons.home),
+                                        .business => const Icon(Icons.work),
+                                        .commute => const Icon(Icons.home_work),
+                                      },
+                                      if (_rideData.event != null &&
+                                          !widget.isScreenshot) ...[
+                                        const SizedBox(
+                                          height: 20,
+                                          child: VerticalDivider(),
+                                        ),
+                                        const Icon(Icons.calendar_month),
+                                        const SizedBox(width: 4),
+                                        Text(_rideData.event!.name),
+                                      ],
                                     ],
-                                  ],
+                                  ),
                                 ),
                               ),
-                            ),
-                          );
-                        },
+                            );
+                          },
+                        ),
                       ),
-                    ),
-                    if (_rideData.body != "")
-                      Card(
-                        surfaceTintColor: _tintColor,
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Row(
-                            children: [
-                              const Icon(Icons.format_quote),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: RichText(
-                                  text: _cachedBody ?? const TextSpan(text: ""),
-                                ),
-                              ),
-                            ],
+                      if (_rideData.event != null && widget.isScreenshot) ...[
+                        Card(
+                          surfaceTintColor: _tintColor,
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.calendar_month),
+                                const SizedBox(
+                                          height: 20,
+                                          child: VerticalDivider(),
+                                        ),
+                                const SizedBox(width: 4),
+                                Text(_rideData.event!.name),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                    _StationText(
-                      stopover: _rideData.checkin.destination,
-                      time: _destinationTime!,
-                      plannedTime: _destinationPlannedTime,
-                      hasTimeDifference: _destinationHasTimeDifference,
-                      manualArrival: _rideData.checkin.manualArrival,
-                      manualDeparture: null,
-                      isDestination: true,
-                      onUpdateTime: _updateTime,
-                      isAuthUser: _isAuthUser(),
-                    ),
-                    const SizedBox(height: 4),
-                    TimeProgress(
-                      startDate: _startDate ?? DateTime(1970),
-                      endDate: _endDate ?? DateTime(1970),
-                      rideId: _rideData.id,
-                    ),
-                    const SizedBox(height: 8),
-                    StatusTags(
-                      tags: _rideData.tags,
-                      canAdd: _isAuthUser(),
-                      rideId: _rideData.id,
-                      onAddTag: _addTag,
-                      onDeleteTag: _deleteTag,
-                    ),
-                    const Divider(indent: 0, endIndent: 0),
-                    Row(
-                      mainAxisSize: MainAxisSize.max,
-                      children: [
-                        LikeButton(
-                          rideData: _rideData,
-                          onUpdateLikes: _updateLikes,
-                          likesAvailable: _rideData.isLikable,
-                          isOwnRide: _isAuthUser(),
+                      ],
+                      if (_rideData.body != "")
+                        Card(
+                          surfaceTintColor: _tintColor,
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.format_quote),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: RichText(
+                                    text:
+                                        _cachedBody ?? const TextSpan(text: ""),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
-                        Expanded(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              ProfilePicture(
-                                imageUrl: _rideData.user.profilePicture,
-                                maxWidth: 42,
-                              ),
-                              const SizedBox(width: 4),
-                              Flexible(
-                                child: TextButton(
+                      _StationText(
+                        stopover: _rideData.checkin.destination,
+                        time: _destinationTime!,
+                        plannedTime: _destinationPlannedTime,
+                        hasTimeDifference: _destinationHasTimeDifference,
+                        manualArrival: _rideData.checkin.manualArrival,
+                        manualDeparture: null,
+                        isDestination: true,
+                        onUpdateTime: _updateTime,
+                        isAuthUser: _isAuthUser(),
+                      ),
+                      const SizedBox(height: 4),
+                      TimeProgress(
+                        startDate: _startDate ?? DateTime(1970),
+                        endDate: _endDate ?? DateTime(1970),
+                        rideId: _rideData.id,
+                      ),
+                      const SizedBox(height: 8),
+                      StatusTags(
+                        tags: _rideData.tags,
+                        canAdd: _isAuthUser(),
+                        rideId: _rideData.id,
+                        onAddTag: _addTag,
+                        onDeleteTag: _deleteTag,
+                      ),
+                      const Divider(indent: 0, endIndent: 0),
+                      Row(
+                        mainAxisSize: MainAxisSize.max,
+                        children: [
+                          LikeButton(
+                            rideData: _rideData,
+                            onUpdateLikes: _updateLikes,
+                            likesAvailable: _rideData.isLikable,
+                            isOwnRide: _isAuthUser(),
+                          ),
+                          Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                ProfilePicture(
+                                  imageUrl: _rideData.user.profilePicture,
+                                  maxWidth: 42,
+                                ),
+                                const SizedBox(width: 4),
+                                Flexible(
+                                  child: TextButton(
+                                    style: ButtonStyle(
+                                      padding: const WidgetStatePropertyAll(
+                                        EdgeInsets.zero,
+                                      ),
+                                      minimumSize: const WidgetStatePropertyAll(
+                                        Size.zero,
+                                      ),
+                                      tapTargetSize:
+                                          MaterialTapTargetSize.shrinkWrap,
+                                      shape: WidgetStatePropertyAll(
+                                        RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            0,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => MainScaffold(
+                                            title: AppBarTitle(
+                                              _rideData.user.displayName,
+                                            ),
+                                            body: ProfileView(
+                                              isOtherUser: true,
+                                              username: _rideData.user.username,
+                                              tempScrollController: true,
+                                              scrollController:
+                                                  ScrollController(),
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    child: Text(
+                                      "${_rideData.user.displayName}, ${dfHm.format(_createdAtDate!)}",
+                                      overflow: TextOverflow.fade,
+                                      maxLines: 1,
+                                      softWrap: false,
+                                      style: TextStyle(
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.onSurface,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  height: 20,
+                                  child: VerticalDivider(),
+                                ),
+                                Icon(_rideData.visibility.icon),
+                                const SizedBox(
+                                  height: 24,
+                                  child: VerticalDivider(),
+                                ),
+                                if(!widget.isScreenshot)
+                                PopupMenuButton(
+                                  icon: const Icon(Icons.more_vert, size: 24),
                                   style: ButtonStyle(
                                     padding: const WidgetStatePropertyAll(
                                       EdgeInsets.zero,
@@ -766,225 +893,174 @@ class _RideQuickViewState extends State<RideQuickView> {
                                       ),
                                     ),
                                   ),
-                                  onPressed: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) => MainScaffold(
-                                          title: AppBarTitle(
-                                            _rideData.user.displayName,
-                                          ),
-                                          body: ProfileView(
-                                            isOtherUser: true,
-                                            username: _rideData.user.username,
-                                            tempScrollController: true,
-                                            scrollController:
-                                                ScrollController(),
-                                          ),
+                                  itemBuilder: (context) => <PopupMenuEntry>[
+                                    if (_isAuthUser()) ...[
+                                      PopupMenuItem(
+                                        onTap: () => _shareRide(),
+                                        child: Row(
+                                          children: [
+                                            const Icon(Icons.share),
+                                            const SizedBox(width: 8),
+                                            Text(localize.share),
+                                          ],
                                         ),
                                       ),
-                                    );
-                                  },
-                                  child: Text(
-                                    "${_rideData.user.displayName}, ${dfHm.format(_createdAtDate!)}",
-                                    overflow: TextOverflow.fade,
-                                    maxLines: 1,
-                                    softWrap: false,
-                                    style: TextStyle(
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.onSurface,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(
-                                height: 20,
-                                child: VerticalDivider(),
-                              ),
-                              Icon(_rideData.visibility.icon),
-                              const SizedBox(
-                                height: 24,
-                                child: VerticalDivider(),
-                              ),
-                              PopupMenuButton(
-                                icon: const Icon(Icons.more_vert, size: 24),
-                                style: ButtonStyle(
-                                  padding: const WidgetStatePropertyAll(
-                                    EdgeInsets.zero,
-                                  ),
-                                  minimumSize: const WidgetStatePropertyAll(
-                                    Size.zero,
-                                  ),
-                                  tapTargetSize:
-                                      MaterialTapTargetSize.shrinkWrap,
-                                  shape: WidgetStatePropertyAll(
-                                    RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(0),
-                                    ),
-                                  ),
-                                ),
-                                itemBuilder: (context) => <PopupMenuEntry>[
-                                  if (_isAuthUser()) ...[
-                                    PopupMenuItem(
-                                      onTap: () => _shareRide(),
-                                      child: Row(
-                                        children: [
-                                          const Icon(Icons.share),
-                                          const SizedBox(width: 8),
-                                          Text(localize.share),
-                                        ],
-                                      ),
-                                    ),
-                                    PopupMenuItem(
-                                      onTap: () => Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (BuildContext context) =>
-                                              CheckIn(
-                                                checkInInfo: CheckInInfo(
-                                                  departureId: _rideData
-                                                      .checkin
-                                                      .origin
-                                                      .station
-                                                      .id,
-                                                  destination: _rideData
-                                                      .checkin
-                                                      .destination
-                                                      .station
-                                                      .name,
-                                                  destinationId: _rideData
-                                                      .checkin
-                                                      .destination
-                                                      .station
-                                                      .id,
-                                                  rideId: _rideData.id,
-                                                  body: _rideData.body,
-                                                  visibility:
-                                                      _rideData.visibility,
-                                                  tripType: _rideData.business,
-                                                  tripId:
-                                                      _rideData.checkin.hafasId,
-                                                  category: _rideData
-                                                      .checkin
-                                                      .category,
-                                                  lineName: _rideData
-                                                      .checkin
-                                                      .lineName,
-                                                  event: _rideData.event,
-                                                  manualArrive: _rideData
-                                                      .checkin
-                                                      .manualArrival,
-                                                  manualDepart: _rideData
-                                                      .checkin
-                                                      .manualDeparture,
-                                                  departureTime: _rideData
-                                                      .checkin
-                                                      .origin
-                                                      .departurePlanned,
-                                                  arrivalTime: _rideData
-                                                      .checkin
-                                                      .destination
-                                                      .arrivalPlanned,
-                                                  rideDataCallback:
-                                                      (rideData) =>
-                                                          _updateRideData(
-                                                            rideData,
-                                                          ),
-                                                ),
-                                                isEdit: true,
-                                              ),
-                                        ),
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          const Icon(Icons.edit),
-                                          const SizedBox(width: 8),
-                                          Text(localize.edit),
-                                        ],
-                                      ),
-                                    ),
-                                    PopupMenuItem(
-                                      onTap: () {
-                                        if (getIt<Config>()
-                                            .behavior
-                                            .confirmDelete) {
-                                          showDialog(
-                                            context: context,
-                                            builder: (context) => AlertDialog(
-                                              icon: const Icon(Icons.delete),
-                                              title: Text(localize.delete),
-                                              content: Text(
-                                                localize.areYouSure,
-                                                textAlign: TextAlign.center,
-                                              ),
-                                              actions: [
-                                                TextButton.icon(
-                                                  onPressed: () =>
-                                                      Navigator.pop(context),
-                                                  label: Text(localize.no),
-                                                  icon: const Icon(
-                                                    Icons.cancel,
+                                      PopupMenuItem(
+                                        onTap: () => Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (BuildContext context) =>
+                                                CheckIn(
+                                                  checkInInfo: CheckInInfo(
+                                                    departureId: _rideData
+                                                        .checkin
+                                                        .origin
+                                                        .station
+                                                        .id,
+                                                    destination: _rideData
+                                                        .checkin
+                                                        .destination
+                                                        .station
+                                                        .name,
+                                                    destinationId: _rideData
+                                                        .checkin
+                                                        .destination
+                                                        .station
+                                                        .id,
+                                                    rideId: _rideData.id,
+                                                    body: _rideData.body,
+                                                    visibility:
+                                                        _rideData.visibility,
+                                                    tripType:
+                                                        _rideData.business,
+                                                    tripId: _rideData
+                                                        .checkin
+                                                        .hafasId,
+                                                    category: _rideData
+                                                        .checkin
+                                                        .category,
+                                                    lineName: _rideData
+                                                        .checkin
+                                                        .lineName,
+                                                    event: _rideData.event,
+                                                    manualArrive: _rideData
+                                                        .checkin
+                                                        .manualArrival,
+                                                    manualDepart: _rideData
+                                                        .checkin
+                                                        .manualDeparture,
+                                                    departureTime: _rideData
+                                                        .checkin
+                                                        .origin
+                                                        .departurePlanned,
+                                                    arrivalTime: _rideData
+                                                        .checkin
+                                                        .destination
+                                                        .arrivalPlanned,
+                                                    rideDataCallback:
+                                                        (rideData) =>
+                                                            _updateRideData(
+                                                              rideData,
+                                                            ),
                                                   ),
+                                                  isEdit: true,
                                                 ),
-                                                FilledButton.icon(
-                                                  onPressed: () {
-                                                    Navigator.pop(context);
-                                                    _deleteStatus();
-                                                  },
-                                                  label: Text(localize.yes),
-                                                  icon: const Icon(Icons.check),
+                                          ),
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            const Icon(Icons.edit),
+                                            const SizedBox(width: 8),
+                                            Text(localize.edit),
+                                          ],
+                                        ),
+                                      ),
+                                      PopupMenuItem(
+                                        onTap: () {
+                                          if (getIt<Config>()
+                                              .behavior
+                                              .confirmDelete) {
+                                            showDialog(
+                                              context: context,
+                                              builder: (context) => AlertDialog(
+                                                icon: const Icon(Icons.delete),
+                                                title: Text(localize.delete),
+                                                content: Text(
+                                                  localize.areYouSure,
+                                                  textAlign: TextAlign.center,
                                                 ),
-                                              ],
-                                            ),
-                                          );
-                                        } else {
-                                          _deleteStatus();
-                                        }
-                                      },
-                                      child: Row(
-                                        children: [
-                                          const Icon(Icons.delete),
-                                          const SizedBox(width: 8),
-                                          Text(localize.delete),
-                                        ],
+                                                actions: [
+                                                  TextButton.icon(
+                                                    onPressed: () =>
+                                                        Navigator.pop(context),
+                                                    label: Text(localize.no),
+                                                    icon: const Icon(
+                                                      Icons.cancel,
+                                                    ),
+                                                  ),
+                                                  FilledButton.icon(
+                                                    onPressed: () {
+                                                      Navigator.pop(context);
+                                                      _deleteStatus();
+                                                    },
+                                                    label: Text(localize.yes),
+                                                    icon: const Icon(
+                                                      Icons.check,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            );
+                                          } else {
+                                            _deleteStatus();
+                                          }
+                                        },
+                                        child: Row(
+                                          children: [
+                                            const Icon(Icons.delete),
+                                            const SizedBox(width: 8),
+                                            Text(localize.delete),
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                  ] else ...[
-                                    PopupMenuItem(
-                                      onTap: () => _copyCheckIn(_rideData),
-                                      child: Row(
-                                        children: [
-                                          const Icon(Icons.group_add),
-                                          const SizedBox(width: 8),
-                                          Text(localize.join_ride),
-                                        ],
+                                    ] else ...[
+                                      PopupMenuItem(
+                                        onTap: () => _copyCheckIn(_rideData),
+                                        child: Row(
+                                          children: [
+                                            const Icon(Icons.group_add),
+                                            const SizedBox(width: 8),
+                                            Text(localize.join_ride),
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                    PopupMenuItem(
-                                      onTap: () => _openReport(),
-                                      child: Row(
-                                        children: [
-                                          const Icon(Icons.report),
-                                          const SizedBox(width: 8),
-                                          Text(localize.report),
-                                        ],
+                                      PopupMenuItem(
+                                        onTap: () => _openReport(),
+                                        child: Row(
+                                          children: [
+                                            const Icon(Icons.report),
+                                            const SizedBox(width: 8),
+                                            Text(localize.report),
+                                          ],
+                                        ),
                                       ),
-                                    ),
+                                    ],
                                   ],
-                                ],
-                              ),
-                            ],
+                                )
+                                else
+                                TraewelcrossLogo(value: 1, style: .new(inherit: true, fontWeight: .bold, fontSize: 16), width: 18,),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

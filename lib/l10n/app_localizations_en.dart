@@ -1549,4 +1549,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rateTheApp => 'Rate Träwelcross';
+
+  @override
+  String get shareDialogTitle => 'Share your journey';
+
+  @override
+  String get shareDialogImageHint =>
+      'Even though the image may look small in this preview, it will have a regular viewing size when sharing';
+
+  @override
+  String get shareDialogTextOnly => 'Text only';
+
+  @override
+  String get shareDialogPicture => 'Text and Image';
 }
