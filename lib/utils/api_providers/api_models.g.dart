@@ -6,30 +6,6 @@ part of 'api_models.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-Tag _$TagFromJson(Map<String, dynamic> json) => Tag(
-  key: json['key'] as String?,
-  value: json['value'] as String?,
-  visibility: $enumDecodeNullable(
-    _$TripVisibilityEnumEnumMap,
-    json['visibility'],
-  ),
-);
-
-Map<String, dynamic> _$TagToJson(Tag instance) => <String, dynamic>{
-  'key': instance.key,
-  'value': instance.value,
-  'visibility': _$TripVisibilityEnumEnumMap[instance.visibility],
-};
-
-const _$TripVisibilityEnumEnumMap = {
-  TripVisibilityEnum.public: 0,
-  TripVisibilityEnum.loggedInUser: 4,
-  TripVisibilityEnum.followerOnly: 2,
-  TripVisibilityEnum.trusted: 5,
-  TripVisibilityEnum.notListed: 1,
-  TripVisibilityEnum.private: 3,
-};
-
 UserAuth _$UserAuthFromJson(Map<String, dynamic> json) => UserAuth(
   id: (json['id'] as num).toInt(),
   uuid: json['uuid'] as String?,
@@ -96,6 +72,15 @@ Map<String, dynamic> _$UserAuthToJson(UserAuth instance) => <String, dynamic>{
   'roles': instance.roles,
 };
 
+const _$TripVisibilityEnumEnumMap = {
+  TripVisibilityEnum.public: 0,
+  TripVisibilityEnum.loggedInUser: 4,
+  TripVisibilityEnum.followerOnly: 2,
+  TripVisibilityEnum.trusted: 5,
+  TripVisibilityEnum.notListed: 1,
+  TripVisibilityEnum.private: 3,
+};
+
 User _$UserFromJson(Map<String, dynamic> json) => User(
   id: (json['id'] as num).toInt(),
   uuid: json['uuid'] as String?,
@@ -151,6 +136,126 @@ ProfileLink _$ProfileLinkFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$ProfileLinkToJson(ProfileLink instance) =>
     <String, dynamic>{'name': instance.name, 'url': instance.url};
+
+LightUser _$LightUserFromJson(Map<String, dynamic> json) => LightUser(
+  id: (json['id'] as num).toInt(),
+  uuid: json['uuid'] as String,
+  displayName: json['displayName'] as String,
+  username: json['username'] as String,
+  profilePicture: json['profilePicture'] as String,
+  mastodon: json['mastodon'] == null
+      ? null
+      : LightUserMastodon.fromJson(json['mastodon'] as Map<String, dynamic>),
+  preventIndex: json['preventIndex'] as bool,
+);
+
+Map<String, dynamic> _$LightUserToJson(LightUser instance) => <String, dynamic>{
+  'id': instance.id,
+  'uuid': instance.uuid,
+  'displayName': instance.displayName,
+  'username': instance.username,
+  'profilePicture': instance.profilePicture,
+  'mastodon': instance.mastodon,
+  'preventIndex': instance.preventIndex,
+};
+
+LightUserMastodon _$LightUserMastodonFromJson(Map<String, dynamic> json) =>
+    LightUserMastodon(
+      server: json['server'] as String?,
+      userId: (json['user_id'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$LightUserMastodonToJson(LightUserMastodon instance) =>
+    <String, dynamic>{'server': instance.server, 'user_id': instance.userId};
+
+TrustedUser _$TrustedUserFromJson(Map<String, dynamic> json) => TrustedUser(
+  user: LightUser.fromJson(json['user'] as Map<String, dynamic>),
+  expiresAt: json['expiresAt'] as String?,
+);
+
+Map<String, dynamic> _$TrustedUserToJson(TrustedUser instance) =>
+    <String, dynamic>{'user': instance.user, 'expiresAt': instance.expiresAt};
+
+UserProfileSettings _$UserProfileSettingsFromJson(Map<String, dynamic> json) =>
+    UserProfileSettings(
+      username: json['username'] as String,
+      displayName: json['displayName'] as String,
+      profilePicture: json['profilePicture'] as String,
+      privateProfile: json['privateProfile'] as bool,
+      preventIndex: json['preventIndex'] as bool,
+      defaultStatusVisibility: $enumDecode(
+        _$TripVisibilityEnumEnumMap,
+        json['defaultStatusVisibility'],
+      ),
+      privacyHideDays: (json['privacyHideDays'] as num?)?.toInt(),
+      password: json['password'] as bool,
+      email: json['email'] as String,
+      emailVerified: json['emailVerified'] as bool,
+      profilePictureSet: json['profilePictureSet'] as bool,
+      mastodon: json['mastodon'] as String?,
+      mastodonVisibility: $enumDecode(
+        _$MastodonVisibilityEnumMap,
+        json['mastodonVisibility'],
+      ),
+      friendCheckin: json['friendCheckin'] as String,
+      likesEnabled: json['likesEnabled'] as bool,
+      pointsEnabled: json['pointsEnabled'] as bool,
+      timezone: json['timezone'] as String,
+      bio: json['bio'] as String?,
+      profileLinks: (json['profileLinks'] as List<dynamic>?)
+          ?.map((e) => ProfileLink.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      experimental: json['experimental'] as bool,
+    );
+
+Map<String, dynamic> _$UserProfileSettingsToJson(
+  UserProfileSettings instance,
+) => <String, dynamic>{
+  'username': instance.username,
+  'displayName': instance.displayName,
+  'profilePicture': instance.profilePicture,
+  'privateProfile': instance.privateProfile,
+  'preventIndex': instance.preventIndex,
+  'defaultStatusVisibility':
+      _$TripVisibilityEnumEnumMap[instance.defaultStatusVisibility]!,
+  'privacyHideDays': instance.privacyHideDays,
+  'password': instance.password,
+  'email': instance.email,
+  'emailVerified': instance.emailVerified,
+  'profilePictureSet': instance.profilePictureSet,
+  'mastodon': instance.mastodon,
+  'mastodonVisibility':
+      _$MastodonVisibilityEnumMap[instance.mastodonVisibility]!,
+  'friendCheckin': instance.friendCheckin,
+  'likesEnabled': instance.likesEnabled,
+  'pointsEnabled': instance.pointsEnabled,
+  'timezone': instance.timezone,
+  'bio': instance.bio,
+  'profileLinks': instance.profileLinks,
+  'experimental': instance.experimental,
+};
+
+const _$MastodonVisibilityEnumMap = {
+  MastodonVisibility.public: 0,
+  MastodonVisibility.followerOnly: 2,
+  MastodonVisibility.notListed: 1,
+  MastodonVisibility.private: 3,
+};
+
+Tag _$TagFromJson(Map<String, dynamic> json) => Tag(
+  key: json['key'] as String?,
+  value: json['value'] as String?,
+  visibility: $enumDecodeNullable(
+    _$TripVisibilityEnumEnumMap,
+    json['visibility'],
+  ),
+);
+
+Map<String, dynamic> _$TagToJson(Tag instance) => <String, dynamic>{
+  'key': instance.key,
+  'value': instance.value,
+  'visibility': _$TripVisibilityEnumEnumMap[instance.visibility],
+};
 
 Mention _$MentionFromJson(Map<String, dynamic> json) => Mention(
   user: json['user'] == null
@@ -256,14 +361,6 @@ Map<String, dynamic> _$OperatorV2ToJson(OperatorV2 instance) =>
       'name': instance.name,
       'identifiers': instance.identifiers,
     };
-
-DataSource _$DataSourceFromJson(Map<String, dynamic> json) => DataSource(
-  id: json['id'] as String,
-  attribution: json['attribution'] as String,
-);
-
-Map<String, dynamic> _$DataSourceToJson(DataSource instance) =>
-    <String, dynamic>{'id': instance.id, 'attribution': instance.attribution};
 
 Transport _$TransportFromJson(Map<String, dynamic> json) => Transport(
   trip: (json['trip'] as num).toInt(),
@@ -399,71 +496,6 @@ Map<String, dynamic> _$EventToJson(Event instance) => <String, dynamic>{
   'station': instance.station,
 };
 
-EventStatistics _$EventStatisticsFromJson(Map<String, dynamic> json) =>
-    EventStatistics(
-      id: (json['id'] as num).toInt(),
-      name: json['name'] as String,
-      slug: json['slug'] as String,
-      hashtag: json['hashtag'] as String?,
-      host: json['host'] as String?,
-      url: json['url'] as String?,
-      begin: json['begin'] as String,
-      end: json['end'] as String,
-      isPride: json['isPride'] as bool,
-      station: json['station'] == null
-          ? null
-          : Station.fromJson(json['station'] as Map<String, dynamic>),
-      totalDistance: (json['totalDistance'] as num).toInt(),
-      totalDuration: (json['totalDuration'] as num).toInt(),
-    );
-
-Map<String, dynamic> _$EventStatisticsToJson(EventStatistics instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-      'slug': instance.slug,
-      'hashtag': instance.hashtag,
-      'host': instance.host,
-      'url': instance.url,
-      'begin': instance.begin,
-      'end': instance.end,
-      'isPride': instance.isPride,
-      'station': instance.station,
-      'totalDistance': instance.totalDistance,
-      'totalDuration': instance.totalDuration,
-    };
-
-LightUserMastodon _$LightUserMastodonFromJson(Map<String, dynamic> json) =>
-    LightUserMastodon(
-      server: json['server'] as String?,
-      userId: (json['user_id'] as num?)?.toInt(),
-    );
-
-Map<String, dynamic> _$LightUserMastodonToJson(LightUserMastodon instance) =>
-    <String, dynamic>{'server': instance.server, 'user_id': instance.userId};
-
-LightUser _$LightUserFromJson(Map<String, dynamic> json) => LightUser(
-  id: (json['id'] as num).toInt(),
-  uuid: json['uuid'] as String,
-  displayName: json['displayName'] as String,
-  username: json['username'] as String,
-  profilePicture: json['profilePicture'] as String,
-  mastodon: json['mastodon'] == null
-      ? null
-      : LightUserMastodon.fromJson(json['mastodon'] as Map<String, dynamic>),
-  preventIndex: json['preventIndex'] as bool,
-);
-
-Map<String, dynamic> _$LightUserToJson(LightUser instance) => <String, dynamic>{
-  'id': instance.id,
-  'uuid': instance.uuid,
-  'displayName': instance.displayName,
-  'username': instance.username,
-  'profilePicture': instance.profilePicture,
-  'mastodon': instance.mastodon,
-  'preventIndex': instance.preventIndex,
-};
-
 Status _$StatusFromJson(Map<String, dynamic> json) => Status(
   id: (json['id'] as num).toInt(),
   uuid: json['uuid'] as String,
@@ -518,71 +550,6 @@ const _$TripTypeEnumMap = {
   TripType.business: 1,
 };
 
-Notification _$NotificationFromJson(Map<String, dynamic> json) => Notification(
-  id: json['id'] as String,
-  type: json['type'] as String,
-  lead: json['lead'] as String,
-  leadFormatted: json['leadFormatted'] as String?,
-  noticeFormatted: json['noticeFormatted'] as String?,
-  notice: json['notice'] as String?,
-  link: json['link'] as String?,
-  data: json['data'],
-  readAt: json['readAt'] as String?,
-  createdAt: json['createdAt'] as String,
-  createdAtForHumans: json['createdAtForHumans'] as String,
-);
-
-Map<String, dynamic> _$NotificationToJson(Notification instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'type': instance.type,
-      'lead': instance.lead,
-      'leadFormatted': instance.leadFormatted,
-      'noticeFormatted': instance.noticeFormatted,
-      'notice': instance.notice,
-      'link': instance.link,
-      'data': instance.data,
-      'readAt': instance.readAt,
-      'createdAt': instance.createdAt,
-      'createdAtForHumans': instance.createdAtForHumans,
-    };
-
-CheckInRequest _$CheckInRequestFromJson(Map<String, dynamic> json) =>
-    CheckInRequest(
-      json['body'] as String?,
-      $enumDecodeNullable(_$TripTypeEnumMap, json['business']),
-      $enumDecodeNullable(_$TripVisibilityEnumEnumMap, json['visibility']),
-      (json['eventId'] as num?)?.toInt(),
-      json['toot'] as bool?,
-      json['chainPost'] as bool?,
-      json['tripId'] as String?,
-      json['lineName'] as String?,
-      (json['start'] as num?)?.toInt(),
-      (json['destination'] as num?)?.toInt(),
-      json['departure'] as String?,
-      json['arrival'] as String?,
-      json['force'] as bool,
-      (json['with'] as List<dynamic>?)?.map((e) => (e as num).toInt()).toList(),
-    );
-
-Map<String, dynamic> _$CheckInRequestToJson(CheckInRequest instance) =>
-    <String, dynamic>{
-      'body': instance.body,
-      'business': _$TripTypeEnumMap[instance.business],
-      'visibility': _$TripVisibilityEnumEnumMap[instance.visibility],
-      'eventId': instance.eventId,
-      'toot': instance.toot,
-      'chainPost': instance.chainPost,
-      'tripId': instance.tripId,
-      'lineName': instance.lineName,
-      'start': instance.start,
-      'destination': instance.destination,
-      'departure': instance.departure,
-      'arrival': instance.arrival,
-      'force': instance.force,
-      'with': instance.alsoCheckIn,
-    };
-
 PointsCalculation _$PointsCalculationFromJson(Map<String, dynamic> json) =>
     PointsCalculation(
       base: (json['base'] as num).toDouble(),
@@ -626,57 +593,6 @@ Map<String, dynamic> _$CheckinResponseToJson(CheckinResponse instance) =>
       'alsoOnThisConnection': instance.alsoOnThisConnection,
       'points': instance.points,
     };
-
-Alert _$AlertFromJson(Map<String, dynamic> json) => Alert(
-  id: json['id'] as String,
-  type: $enumDecode(_$AlertTypesEnumMap, json['type']),
-  activeUntil: json['active_until'] as String?,
-  activeFrom: json['active_from'] as String,
-  url: json['url'] as String?,
-  translations: (json['translations'] as List<dynamic>)
-      .map((e) => AlertTranslation.fromJson(e as Map<String, dynamic>))
-      .toList(),
-);
-
-Map<String, dynamic> _$AlertToJson(Alert instance) => <String, dynamic>{
-  'id': instance.id,
-  'type': _$AlertTypesEnumMap[instance.type]!,
-  'active_from': instance.activeFrom,
-  'active_until': instance.activeUntil,
-  'url': instance.url,
-  'translations': instance.translations,
-};
-
-const _$AlertTypesEnumMap = {
-  AlertTypes.info: 'info',
-  AlertTypes.warning: 'warning',
-  AlertTypes.danger: 'danger',
-  AlertTypes.success: 'success',
-};
-
-AlertTranslation _$AlertTranslationFromJson(Map<String, dynamic> json) =>
-    AlertTranslation(
-      title: json['title'] as String,
-      content: json['content'] as String,
-      url: json['url'] as String?,
-      locale: json['locale'] as String,
-    );
-
-Map<String, dynamic> _$AlertTranslationToJson(AlertTranslation instance) =>
-    <String, dynamic>{
-      'title': instance.title,
-      'content': instance.content,
-      'url': instance.url,
-      'locale': instance.locale,
-    };
-
-TrustedUser _$TrustedUserFromJson(Map<String, dynamic> json) => TrustedUser(
-  user: LightUser.fromJson(json['user'] as Map<String, dynamic>),
-  expiresAt: json['expiresAt'] as String?,
-);
-
-Map<String, dynamic> _$TrustedUserToJson(TrustedUser instance) =>
-    <String, dynamic>{'user': instance.user, 'expiresAt': instance.expiresAt};
 
 Departure _$DepartureFromJson(Map<String, dynamic> json) => Departure(
   tripId: json['tripId'] as String,
@@ -848,71 +764,53 @@ Map<String, dynamic> _$MastoCustomEmojiToJson(MastoCustomEmoji instance) =>
       'static_url': instance.staticUrl,
     };
 
-UserProfileSettings _$UserProfileSettingsFromJson(Map<String, dynamic> json) =>
-    UserProfileSettings(
-      username: json['username'] as String,
-      displayName: json['displayName'] as String,
-      profilePicture: json['profilePicture'] as String,
-      privateProfile: json['privateProfile'] as bool,
-      preventIndex: json['preventIndex'] as bool,
-      defaultStatusVisibility: $enumDecode(
-        _$TripVisibilityEnumEnumMap,
-        json['defaultStatusVisibility'],
-      ),
-      privacyHideDays: (json['privacyHideDays'] as num?)?.toInt(),
-      password: json['password'] as bool,
-      email: json['email'] as String,
-      emailVerified: json['emailVerified'] as bool,
-      profilePictureSet: json['profilePictureSet'] as bool,
-      mastodon: json['mastodon'] as String?,
-      mastodonVisibility: $enumDecode(
-        _$MastodonVisibilityEnumMap,
-        json['mastodonVisibility'],
-      ),
-      friendCheckin: json['friendCheckin'] as String,
-      likesEnabled: json['likesEnabled'] as bool,
-      pointsEnabled: json['pointsEnabled'] as bool,
-      timezone: json['timezone'] as String,
-      bio: json['bio'] as String?,
-      profileLinks: (json['profileLinks'] as List<dynamic>?)
-          ?.map((e) => ProfileLink.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      experimental: json['experimental'] as bool,
+LineColor _$LineColorFromJson(Map<String, dynamic> json) => LineColor(
+  background: json['background'] as String,
+  text: json['text'] as String,
+  border: json['border'] as String,
+  shape: json['shape'] as String,
+);
+
+Map<String, dynamic> _$LineColorToJson(LineColor instance) => <String, dynamic>{
+  'background': instance.background,
+  'text': instance.text,
+  'border': instance.border,
+  'shape': instance.shape,
+};
+
+EventStatistics _$EventStatisticsFromJson(Map<String, dynamic> json) =>
+    EventStatistics(
+      id: (json['id'] as num).toInt(),
+      name: json['name'] as String,
+      slug: json['slug'] as String,
+      hashtag: json['hashtag'] as String?,
+      host: json['host'] as String?,
+      url: json['url'] as String?,
+      begin: json['begin'] as String,
+      end: json['end'] as String,
+      isPride: json['isPride'] as bool,
+      station: json['station'] == null
+          ? null
+          : Station.fromJson(json['station'] as Map<String, dynamic>),
+      totalDistance: (json['totalDistance'] as num).toInt(),
+      totalDuration: (json['totalDuration'] as num).toInt(),
     );
 
-Map<String, dynamic> _$UserProfileSettingsToJson(
-  UserProfileSettings instance,
-) => <String, dynamic>{
-  'username': instance.username,
-  'displayName': instance.displayName,
-  'profilePicture': instance.profilePicture,
-  'privateProfile': instance.privateProfile,
-  'preventIndex': instance.preventIndex,
-  'defaultStatusVisibility':
-      _$TripVisibilityEnumEnumMap[instance.defaultStatusVisibility]!,
-  'privacyHideDays': instance.privacyHideDays,
-  'password': instance.password,
-  'email': instance.email,
-  'emailVerified': instance.emailVerified,
-  'profilePictureSet': instance.profilePictureSet,
-  'mastodon': instance.mastodon,
-  'mastodonVisibility':
-      _$MastodonVisibilityEnumMap[instance.mastodonVisibility]!,
-  'friendCheckin': instance.friendCheckin,
-  'likesEnabled': instance.likesEnabled,
-  'pointsEnabled': instance.pointsEnabled,
-  'timezone': instance.timezone,
-  'bio': instance.bio,
-  'profileLinks': instance.profileLinks,
-  'experimental': instance.experimental,
-};
-
-const _$MastodonVisibilityEnumMap = {
-  MastodonVisibility.public: 0,
-  MastodonVisibility.followerOnly: 2,
-  MastodonVisibility.notListed: 1,
-  MastodonVisibility.private: 3,
-};
+Map<String, dynamic> _$EventStatisticsToJson(EventStatistics instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'slug': instance.slug,
+      'hashtag': instance.hashtag,
+      'host': instance.host,
+      'url': instance.url,
+      'begin': instance.begin,
+      'end': instance.end,
+      'isPride': instance.isPride,
+      'station': instance.station,
+      'totalDistance': instance.totalDistance,
+      'totalDuration': instance.totalDuration,
+    };
 
 RouteMapEntry _$RouteMapEntryFromJson(Map<String, dynamic> json) =>
     RouteMapEntry(
@@ -1119,7 +1017,7 @@ StatisticsFavoritesLine _$StatisticsFavoritesLineFromJson(
   count: (json['count'] as num).toInt(),
   distanceKm: (json['distance_km'] as num).toDouble(),
   durationMinutes: (json['durationMinutes'] as num).toInt(),
-  operator: OperatorV2.fromJson(json['operator'] as Map<String, dynamic>),
+  operator: Operator.fromJson(json['operator'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$StatisticsFavoritesLineToJson(
@@ -1296,6 +1194,122 @@ Map<String, dynamic> _$StatisticsEventToJson(StatisticsEvent instance) =>
       'durationMinutes': instance.durationMinutes,
     };
 
+DataSource _$DataSourceFromJson(Map<String, dynamic> json) => DataSource(
+  id: json['id'] as String,
+  attribution: json['attribution'] as String,
+);
+
+Map<String, dynamic> _$DataSourceToJson(DataSource instance) =>
+    <String, dynamic>{'id': instance.id, 'attribution': instance.attribution};
+
+Notification _$NotificationFromJson(Map<String, dynamic> json) => Notification(
+  id: json['id'] as String,
+  type: json['type'] as String,
+  lead: json['lead'] as String,
+  leadFormatted: json['leadFormatted'] as String?,
+  noticeFormatted: json['noticeFormatted'] as String?,
+  notice: json['notice'] as String?,
+  link: json['link'] as String?,
+  data: json['data'],
+  readAt: json['readAt'] as String?,
+  createdAt: json['createdAt'] as String,
+  createdAtForHumans: json['createdAtForHumans'] as String,
+);
+
+Map<String, dynamic> _$NotificationToJson(Notification instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'type': instance.type,
+      'lead': instance.lead,
+      'leadFormatted': instance.leadFormatted,
+      'noticeFormatted': instance.noticeFormatted,
+      'notice': instance.notice,
+      'link': instance.link,
+      'data': instance.data,
+      'readAt': instance.readAt,
+      'createdAt': instance.createdAt,
+      'createdAtForHumans': instance.createdAtForHumans,
+    };
+
+CheckInRequest _$CheckInRequestFromJson(Map<String, dynamic> json) =>
+    CheckInRequest(
+      json['body'] as String?,
+      $enumDecodeNullable(_$TripTypeEnumMap, json['business']),
+      $enumDecodeNullable(_$TripVisibilityEnumEnumMap, json['visibility']),
+      (json['eventId'] as num?)?.toInt(),
+      json['toot'] as bool?,
+      json['chainPost'] as bool?,
+      json['tripId'] as String?,
+      json['lineName'] as String?,
+      (json['start'] as num?)?.toInt(),
+      (json['destination'] as num?)?.toInt(),
+      json['departure'] as String?,
+      json['arrival'] as String?,
+      json['force'] as bool,
+      (json['with'] as List<dynamic>?)?.map((e) => (e as num).toInt()).toList(),
+    );
+
+Map<String, dynamic> _$CheckInRequestToJson(CheckInRequest instance) =>
+    <String, dynamic>{
+      'body': instance.body,
+      'business': _$TripTypeEnumMap[instance.business],
+      'visibility': _$TripVisibilityEnumEnumMap[instance.visibility],
+      'eventId': instance.eventId,
+      'toot': instance.toot,
+      'chainPost': instance.chainPost,
+      'tripId': instance.tripId,
+      'lineName': instance.lineName,
+      'start': instance.start,
+      'destination': instance.destination,
+      'departure': instance.departure,
+      'arrival': instance.arrival,
+      'force': instance.force,
+      'with': instance.alsoCheckIn,
+    };
+
+Alert _$AlertFromJson(Map<String, dynamic> json) => Alert(
+  id: json['id'] as String,
+  type: $enumDecode(_$AlertTypesEnumMap, json['type']),
+  activeUntil: json['active_until'] as String?,
+  activeFrom: json['active_from'] as String,
+  url: json['url'] as String?,
+  translations: (json['translations'] as List<dynamic>)
+      .map((e) => AlertTranslation.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$AlertToJson(Alert instance) => <String, dynamic>{
+  'id': instance.id,
+  'type': _$AlertTypesEnumMap[instance.type]!,
+  'active_from': instance.activeFrom,
+  'active_until': instance.activeUntil,
+  'url': instance.url,
+  'translations': instance.translations,
+};
+
+const _$AlertTypesEnumMap = {
+  AlertTypes.info: 'info',
+  AlertTypes.warning: 'warning',
+  AlertTypes.danger: 'danger',
+  AlertTypes.success: 'success',
+};
+
+AlertTranslation _$AlertTranslationFromJson(Map<String, dynamic> json) =>
+    AlertTranslation(
+      title: json['title'] as String,
+      content: json['content'] as String,
+      url: json['url'] as String?,
+      locale: json['locale'] as String,
+    );
+
+Map<String, dynamic> _$AlertTranslationToJson(AlertTranslation instance) =>
+    <String, dynamic>{
+      'title': instance.title,
+      'content': instance.content,
+      'url': instance.url,
+      'locale': instance.locale,
+    };
+
 ProviderConfigInfo _$ProviderConfigInfoFromJson(Map<String, dynamic> json) =>
     ProviderConfigInfo(
       appName: json['appName'] as String,
@@ -1309,17 +1323,3 @@ Map<String, dynamic> _$ProviderConfigInfoToJson(ProviderConfigInfo instance) =>
       'appUrl': instance.appUrl,
       'version': instance.version,
     };
-
-LineColor _$LineColorFromJson(Map<String, dynamic> json) => LineColor(
-  background: json['background'] as String,
-  text: json['text'] as String,
-  border: json['border'] as String,
-  shape: json['shape'] as String,
-);
-
-Map<String, dynamic> _$LineColorToJson(LineColor instance) => <String, dynamic>{
-  'background': instance.background,
-  'text': instance.text,
-  'border': instance.border,
-  'shape': instance.shape,
-};
