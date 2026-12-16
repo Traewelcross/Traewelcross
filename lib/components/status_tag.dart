@@ -12,12 +12,14 @@ class StatusTag extends StatelessWidget {
     required this.deleteCallback,
     this.addCallback,
     required this.canEdit,
+    this.isScreenshot = false
   });
   final Tag tag;
   final int rideId;
   final void Function(String key) deleteCallback;
   final void Function(Tag data)? addCallback;
   final bool canEdit;
+  final bool isScreenshot;
   @override
   Widget build(BuildContext context) {
     final localize = AppLocalizations.of(context)!;
@@ -54,12 +56,28 @@ class StatusTag extends StatelessWidget {
                 );
               }
             : null,
-        child: Chip(
+            // For some reason, Chip doesn't want to render with captureFromWidget (🫩) so we have to build our own
+            // Maybe there's an elegeant solution to make Chip render. I do not care, this works.
+        child: !isScreenshot ? Chip(
           avatar: TagIcon(tag: tag.key ?? ""),
           materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           labelPadding: const EdgeInsets.symmetric(horizontal: 2),
           label: Text(tag.value ?? ""),
-        ),
+        ) : Container(
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceBright,
+            border: .all(color: Theme.of(context).colorScheme.surfaceDim, width: 1),
+            borderRadius: .all(Radius.circular(8))
+          ),
+          child: Row(
+            spacing: 2,
+            children: [
+              TagIcon(tag: tag.key ?? "", color: Theme.of(context).primaryColor),
+              Text(tag.value ?? "")
+            ],
+          ),
+        ) ,
       ),
     );
   }

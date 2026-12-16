@@ -2,8 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 
 class TagIcon extends StatelessWidget {
-  const TagIcon({super.key, required this.tag});
+  const TagIcon({super.key, required this.tag, this.color});
   final String tag;
+  final Color? color;
   @override
   Widget build(BuildContext context) {
     return Icon(switch (tag) {
@@ -19,6 +20,6 @@ class TagIcon extends StatelessWidget {
       "trwl:wagon" => Icons.directions_bus,
       "trwl:wagon_class" => Icons.bus_alert,
       _ => Icons.question_mark,
-    });
+    }, color: color,);
   }
 }

@@ -13,10 +13,12 @@ class StatusTags extends StatelessWidget {
     required this.rideId,
     required this.onAddTag,
     required this.onDeleteTag,
+    this.isScreenshot = false
   });
   final List<Tag> tags;
   final bool canAdd;
   final int rideId;
+  final bool isScreenshot;
   final Function(Tag data) onAddTag;
   final Function(String key) onDeleteTag;
 
@@ -42,6 +44,7 @@ class StatusTags extends StatelessWidget {
         return StatusTag(
           tag: tag,
           rideId: rideId,
+          isScreenshot: isScreenshot,
           key: ValueKey(tag.key),
           deleteCallback: (key) {
             onDeleteTag(key);

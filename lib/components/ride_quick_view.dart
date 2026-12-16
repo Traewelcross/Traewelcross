@@ -796,6 +796,7 @@ class _RideQuickViewState extends State<RideQuickView> {
                       ),
                       const SizedBox(height: 8),
                       StatusTags(
+                        isScreenshot: widget.isScreenshot,
                         tags: _rideData.tags,
                         canAdd: _isAuthUser(),
                         rideId: _rideData.id,
