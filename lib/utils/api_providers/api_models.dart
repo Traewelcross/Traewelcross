@@ -368,6 +368,7 @@ class Station {
   Map<String, dynamic> toJson() => _$StationToJson(this);
 }
 
+
 @JsonSerializable(fieldRename: .none)
 class Event {
   final int id;
@@ -394,6 +395,28 @@ class Event {
   });
   factory Event.fromJson(Map<String, dynamic> json) => _$EventFromJson(json);
   Map<String, dynamic> toJson() => _$EventToJson(this);
+}
+
+@JsonSerializable(fieldRename: .none)
+class EventStatistics extends Event {
+  final int totalDistance;
+  final int totalDuration;
+  const EventStatistics({
+    required super.id,
+    required super.name,
+    required super.slug,
+    super.hashtag,
+    super.host,
+    super.url,
+    required super.begin,
+    required super.end,
+    required super.isPride,
+    super.station,
+    required this.totalDistance,
+    required this.totalDuration
+  });
+  factory EventStatistics.fromJson(Map<String, dynamic> json) => _$EventStatisticsFromJson(json);
+  Map<String, dynamic> toJson() => _$EventStatisticsToJson(this);
 }
 
 @JsonSerializable(fieldRename: .none)
@@ -1014,6 +1037,23 @@ class StatisticsOverview {
   final Status? shortestCheckinByDistance;
   final Status? longestCheckinByDuration;
   final Status? shortestCheckinByDuration;
+  // camel case
+  @JsonKey(name: "totalDurationMinutes")
+  final int totalDurationMinutes;
+  @JsonKey(name: "totalArrivalDelayMinutes")
+  final int totalPunctualArrivals;
+  @JsonKey(name: "totalArrivalsWithActualTime")
+  final int totalArrivalsWithActualTime;
+  @JsonKey(name: "totalOperators")
+  final int totalOperators;
+  @JsonKey(name: "totalOperatorsWithoutWikidata")
+  final int totalOperatorsWithoutWikidata;
+  @JsonKey(name: "totalLines")
+  final int totalLines;
+  @JsonKey(name: "totalStations")
+  final int totalStations;
+  @JsonKey(name: "totalEvents")
+  final int totalEvents;
   const StatisticsOverview({
     required this.totalCheckins,
     required this.activeDays,
@@ -1023,6 +1063,15 @@ class StatisticsOverview {
     required this.shortestCheckinByDistance,
     required this.longestCheckinByDuration,
     required this.shortestCheckinByDuration,
+    required this.totalDurationMinutes,
+    required this.totalPunctualArrivals,
+    required this.totalArrivalsWithActualTime,
+    required this.totalOperators,
+    required this.totalOperatorsWithoutWikidata,
+    required this.totalLines,
+    required this.totalStations,
+    required this.totalEvents,
+
   });
   factory StatisticsOverview.fromJson(Map<String, dynamic> json) =>
       _$StatisticsOverviewFromJson(json);
@@ -1062,10 +1111,31 @@ class StatisticsFavorites {
   final List<StatisticsFavoritesStation>? stations;
   final List<StatisticsFavoritesLine>? lines;
   final List<StatisticsFavoritesRoute>? routes;
-  const StatisticsFavorites({this.stations, this.lines, this.routes});
+  final List<StatisticsFavoritesOperator>? operators;
+  const StatisticsFavorites({this.stations, this.lines, this.routes, this.operators});
   factory StatisticsFavorites.fromJson(Map<String, dynamic> json) =>
       _$StatisticsFavoritesFromJson(json);
   Map<String, dynamic> toJson() => _$StatisticsFavoritesToJson(this);
+}
+
+@JsonSerializable(fieldRename: .none)
+class StatisticsFavoritesOperator {
+  final String operatorId;
+  final String name;
+  final String? wikidataId;
+  final int count;
+  final double distanceKm;
+  final int durationMinutes;
+  const StatisticsFavoritesOperator({
+    required this.operatorId,
+    required this.name,
+    this.wikidataId,
+    required this.count,
+    required this.distanceKm,
+    required this.durationMinutes
+  });
+  factory StatisticsFavoritesOperator.fromJson(Map<String, dynamic> json) => _$StatisticsFavoritesOperatorFromJson(json);
+  Map<String, dynamic> toJson() => _$StatisticsFavoritesOperatorToJson(this);
 }
 
 @JsonSerializable(fieldRename: .snake)
@@ -1089,11 +1159,16 @@ class StatisticsFavoritesLine {
   final String number;
   final int count;
   final double distanceKm;
+  @JsonKey(name: "durationMinutes")
+  final int durationMinutes;
+  final OperatorV2 operator;
   const StatisticsFavoritesLine({
     required this.linename,
     required this.number,
     required this.count,
     required this.distanceKm,
+    required this.durationMinutes,
+    required this.operator
   });
   factory StatisticsFavoritesLine.fromJson(Map<String, dynamic> json) =>
       _$StatisticsFavoritesLineFromJson(json);
@@ -1108,6 +1183,8 @@ class StatisticsFavoritesRoute {
   final String destination;
   final int count;
   final double distanceKm;
+  @JsonKey(name: "durationMinutes")
+  final int durationMinutes;
   const StatisticsFavoritesRoute({
     required this.originId,
     required this.origin,
@@ -1115,6 +1192,7 @@ class StatisticsFavoritesRoute {
     required this.destination,
     required this.count,
     required this.distanceKm,
+    required this.durationMinutes,
   });
   factory StatisticsFavoritesRoute.fromJson(Map<String, dynamic> json) =>
       _$StatisticsFavoritesRouteFromJson(json);
@@ -1196,6 +1274,38 @@ class StatisticsPersonalTime {
   factory StatisticsPersonalTime.fromJson(Map<String, dynamic> json) =>
       _$StatisticsPersonalTimeFromJson(json);
   Map<String, dynamic> toJson() => _$StatisticsPersonalTimeToJson(this);
+}
+
+@JsonSerializable(fieldRename: .none)
+class StatisticsRecords {
+  final Status? fastest;
+  final Status? slowest;
+  final Status? mostDelayed;
+  final List<Status>? mostLiked;
+  const StatisticsRecords({
+    this.fastest,
+    this.slowest,
+    this.mostDelayed,
+    this.mostLiked
+  });
+  factory StatisticsRecords.fromJson(Map<String,dynamic> json) => _$StatisticsRecordsFromJson(json);
+  Map<String, dynamic> toJson() => _$StatisticsRecordsToJson(this);
+}
+
+@JsonSerializable(fieldRename: .none)
+class StatisticsEvent {
+  final EventStatistics event;
+  final int count;
+  final double distanceKm;
+  final int durationMinutes;
+  const StatisticsEvent({
+    required this.event,
+    required this.count,
+    required this.distanceKm,
+    required this.durationMinutes
+  });
+  factory StatisticsEvent.fromJson(Map<String,dynamic> json) => _$StatisticsEventFromJson(json);
+  Map<String, dynamic> toJson() => _$StatisticsEventToJson(this);
 }
 
 @JsonSerializable(fieldRename: .none)

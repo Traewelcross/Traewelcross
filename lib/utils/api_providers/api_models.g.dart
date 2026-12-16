@@ -399,6 +399,40 @@ Map<String, dynamic> _$EventToJson(Event instance) => <String, dynamic>{
   'station': instance.station,
 };
 
+EventStatistics _$EventStatisticsFromJson(Map<String, dynamic> json) =>
+    EventStatistics(
+      id: (json['id'] as num).toInt(),
+      name: json['name'] as String,
+      slug: json['slug'] as String,
+      hashtag: json['hashtag'] as String?,
+      host: json['host'] as String?,
+      url: json['url'] as String?,
+      begin: json['begin'] as String,
+      end: json['end'] as String,
+      isPride: json['isPride'] as bool,
+      station: json['station'] == null
+          ? null
+          : Station.fromJson(json['station'] as Map<String, dynamic>),
+      totalDistance: (json['totalDistance'] as num).toInt(),
+      totalDuration: (json['totalDuration'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$EventStatisticsToJson(EventStatistics instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'slug': instance.slug,
+      'hashtag': instance.hashtag,
+      'host': instance.host,
+      'url': instance.url,
+      'begin': instance.begin,
+      'end': instance.end,
+      'isPride': instance.isPride,
+      'station': instance.station,
+      'totalDistance': instance.totalDistance,
+      'totalDuration': instance.totalDuration,
+    };
+
 LightUserMastodon _$LightUserMastodonFromJson(Map<String, dynamic> json) =>
     LightUserMastodon(
       server: json['server'] as String?,
@@ -930,6 +964,16 @@ StatisticsOverview _$StatisticsOverviewFromJson(Map<String, dynamic> json) =>
           : Status.fromJson(
               json['shortest_checkin_by_duration'] as Map<String, dynamic>,
             ),
+      totalDurationMinutes: (json['totalDurationMinutes'] as num).toInt(),
+      totalPunctualArrivals: (json['totalArrivalDelayMinutes'] as num).toInt(),
+      totalArrivalsWithActualTime: (json['totalArrivalsWithActualTime'] as num)
+          .toInt(),
+      totalOperators: (json['totalOperators'] as num).toInt(),
+      totalOperatorsWithoutWikidata:
+          (json['totalOperatorsWithoutWikidata'] as num).toInt(),
+      totalLines: (json['totalLines'] as num).toInt(),
+      totalStations: (json['totalStations'] as num).toInt(),
+      totalEvents: (json['totalEvents'] as num).toInt(),
     );
 
 Map<String, dynamic> _$StatisticsOverviewToJson(StatisticsOverview instance) =>
@@ -942,6 +986,14 @@ Map<String, dynamic> _$StatisticsOverviewToJson(StatisticsOverview instance) =>
       'shortest_checkin_by_distance': instance.shortestCheckinByDistance,
       'longest_checkin_by_duration': instance.longestCheckinByDuration,
       'shortest_checkin_by_duration': instance.shortestCheckinByDuration,
+      'totalDurationMinutes': instance.totalDurationMinutes,
+      'totalArrivalDelayMinutes': instance.totalPunctualArrivals,
+      'totalArrivalsWithActualTime': instance.totalArrivalsWithActualTime,
+      'totalOperators': instance.totalOperators,
+      'totalOperatorsWithoutWikidata': instance.totalOperatorsWithoutWikidata,
+      'totalLines': instance.totalLines,
+      'totalStations': instance.totalStations,
+      'totalEvents': instance.totalEvents,
     };
 
 StatisticsHistory _$StatisticsHistoryFromJson(Map<String, dynamic> json) =>
@@ -1005,6 +1057,11 @@ StatisticsFavorites _$StatisticsFavoritesFromJson(
   routes: (json['routes'] as List<dynamic>?)
       ?.map((e) => StatisticsFavoritesRoute.fromJson(e as Map<String, dynamic>))
       .toList(),
+  operators: (json['operators'] as List<dynamic>?)
+      ?.map(
+        (e) => StatisticsFavoritesOperator.fromJson(e as Map<String, dynamic>),
+      )
+      .toList(),
 );
 
 Map<String, dynamic> _$StatisticsFavoritesToJson(
@@ -1013,6 +1070,29 @@ Map<String, dynamic> _$StatisticsFavoritesToJson(
   'stations': instance.stations,
   'lines': instance.lines,
   'routes': instance.routes,
+  'operators': instance.operators,
+};
+
+StatisticsFavoritesOperator _$StatisticsFavoritesOperatorFromJson(
+  Map<String, dynamic> json,
+) => StatisticsFavoritesOperator(
+  operatorId: json['operatorId'] as String,
+  name: json['name'] as String,
+  wikidataId: json['wikidataId'] as String?,
+  count: (json['count'] as num).toInt(),
+  distanceKm: (json['distanceKm'] as num).toDouble(),
+  durationMinutes: (json['durationMinutes'] as num).toInt(),
+);
+
+Map<String, dynamic> _$StatisticsFavoritesOperatorToJson(
+  StatisticsFavoritesOperator instance,
+) => <String, dynamic>{
+  'operatorId': instance.operatorId,
+  'name': instance.name,
+  'wikidataId': instance.wikidataId,
+  'count': instance.count,
+  'distanceKm': instance.distanceKm,
+  'durationMinutes': instance.durationMinutes,
 };
 
 StatisticsFavoritesStation _$StatisticsFavoritesStationFromJson(
@@ -1038,6 +1118,8 @@ StatisticsFavoritesLine _$StatisticsFavoritesLineFromJson(
   number: json['number'] as String,
   count: (json['count'] as num).toInt(),
   distanceKm: (json['distance_km'] as num).toDouble(),
+  durationMinutes: (json['durationMinutes'] as num).toInt(),
+  operator: OperatorV2.fromJson(json['operator'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$StatisticsFavoritesLineToJson(
@@ -1047,6 +1129,8 @@ Map<String, dynamic> _$StatisticsFavoritesLineToJson(
   'number': instance.number,
   'count': instance.count,
   'distance_km': instance.distanceKm,
+  'durationMinutes': instance.durationMinutes,
+  'operator': instance.operator,
 };
 
 StatisticsFavoritesRoute _$StatisticsFavoritesRouteFromJson(
@@ -1058,6 +1142,7 @@ StatisticsFavoritesRoute _$StatisticsFavoritesRouteFromJson(
   destination: json['destination'] as String,
   count: (json['count'] as num).toInt(),
   distanceKm: (json['distance_km'] as num).toDouble(),
+  durationMinutes: (json['durationMinutes'] as num).toInt(),
 );
 
 Map<String, dynamic> _$StatisticsFavoritesRouteToJson(
@@ -1069,6 +1154,7 @@ Map<String, dynamic> _$StatisticsFavoritesRouteToJson(
   'destination': instance.destination,
   'count': instance.count,
   'distance_km': instance.distanceKm,
+  'durationMinutes': instance.durationMinutes,
 };
 
 StatisticsPersonal _$StatisticsPersonalFromJson(Map<String, dynamic> json) =>
@@ -1169,6 +1255,46 @@ Map<String, dynamic> _$StatisticsPersonalTimeToJson(
   'count': instance.count,
   'duration': instance.duration,
 };
+
+StatisticsRecords _$StatisticsRecordsFromJson(Map<String, dynamic> json) =>
+    StatisticsRecords(
+      fastest: json['fastest'] == null
+          ? null
+          : Status.fromJson(json['fastest'] as Map<String, dynamic>),
+      slowest: json['slowest'] == null
+          ? null
+          : Status.fromJson(json['slowest'] as Map<String, dynamic>),
+      mostDelayed: json['mostDelayed'] == null
+          ? null
+          : Status.fromJson(json['mostDelayed'] as Map<String, dynamic>),
+      mostLiked: (json['mostLiked'] as List<dynamic>?)
+          ?.map((e) => Status.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$StatisticsRecordsToJson(StatisticsRecords instance) =>
+    <String, dynamic>{
+      'fastest': instance.fastest,
+      'slowest': instance.slowest,
+      'mostDelayed': instance.mostDelayed,
+      'mostLiked': instance.mostLiked,
+    };
+
+StatisticsEvent _$StatisticsEventFromJson(Map<String, dynamic> json) =>
+    StatisticsEvent(
+      event: EventStatistics.fromJson(json['event'] as Map<String, dynamic>),
+      count: (json['count'] as num).toInt(),
+      distanceKm: (json['distanceKm'] as num).toDouble(),
+      durationMinutes: (json['durationMinutes'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$StatisticsEventToJson(StatisticsEvent instance) =>
+    <String, dynamic>{
+      'event': instance.event,
+      'count': instance.count,
+      'distanceKm': instance.distanceKm,
+      'durationMinutes': instance.durationMinutes,
+    };
 
 ProviderConfigInfo _$ProviderConfigInfoFromJson(Map<String, dynamic> json) =>
     ProviderConfigInfo(
