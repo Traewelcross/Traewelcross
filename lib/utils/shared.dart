@@ -189,6 +189,8 @@ class SharedFunctions {
       } catch (e) {
         // The exeception, if not a timeout, is most likely due to the fact that the refresh token expired but we didn't catch it above.
         // Just to be sure, we let the user login again.
+
+        // FIXME: The exception, in fact, is also likely to be because we do not have access to the internet.
         misc.needsRelogin = true;
         return;
       }

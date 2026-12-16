@@ -319,7 +319,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get noTrustedUsers =>
-      'Kein:e Benutzer:in erlaubt es dir sie einzuchecken';
+      'Niemand erlaubt dir, Check-Ins für sie zu erstellen';
 
   @override
   String get checkInOtherUsersTitle =>

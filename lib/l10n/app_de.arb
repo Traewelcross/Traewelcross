@@ -84,7 +84,7 @@
     "now": "Jetzt",
     "fonts": "Schriftarten",
     "checkInOtherUsers": "Weitere Benutzer:innen einchecken",
-    "noTrustedUsers": "Kein:e Benutzer:in erlaubt es dir sie einzuchecken",
+    "noTrustedUsers": "Niemand erlaubt dir, Check-Ins für sie zu erstellen",
     "checkInOtherUsersTitle": "Wähle Benutzer:innen zum Einchecken aus",
     "operatedBy": "Betrieben von:\n{operator}",
     "checkedInWith": "Eingecheckt mit:\n{client}",
