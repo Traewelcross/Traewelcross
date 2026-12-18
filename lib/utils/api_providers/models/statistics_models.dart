@@ -185,7 +185,7 @@ class StatisticsFavoritesLine {
   final double distanceKm;
   @JsonKey(name: "durationMinutes")
   final int durationMinutes;
-  final Operator operator;
+  final Operator? operator;
   const StatisticsFavoritesLine({
     required this.linename,
     required this.number,

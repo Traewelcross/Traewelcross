@@ -97,6 +97,7 @@ class OperatorIdentifier {
   Map<String, dynamic> toJson() => _$OperatorIdentifierToJson(this);
 }
 
+//TODO: Do something about uuid field (probably) getting renamed to id but not in every endpoint
 @JsonSerializable(fieldRename: .none)
 class Operator {
   final String type;

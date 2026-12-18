@@ -1017,7 +1017,9 @@ StatisticsFavoritesLine _$StatisticsFavoritesLineFromJson(
   count: (json['count'] as num).toInt(),
   distanceKm: (json['distance_km'] as num).toDouble(),
   durationMinutes: (json['durationMinutes'] as num).toInt(),
-  operator: Operator.fromJson(json['operator'] as Map<String, dynamic>),
+  operator: json['operator'] == null
+      ? null
+      : Operator.fromJson(json['operator'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$StatisticsFavoritesLineToJson(
