@@ -101,12 +101,13 @@ class OperatorIdentifier {
 @JsonSerializable(fieldRename: .none)
 class Operator {
   final String type;
-  final String uuid;
+  // this can be null (because the field is renamed to id). we also dont use this anywhere so who even cares highkey
+  final String? uuid;
   final String name;
   final List<OperatorIdentifier>? identifiers;
   const Operator({
     required this.type,
-    required this.uuid,
+    this.uuid,
     required this.name,
     required this.identifiers,
   });

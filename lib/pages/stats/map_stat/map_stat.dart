@@ -3,7 +3,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:traewelcross/components/attribution_layer.dart';
 import 'package:traewelcross/components/color_circle.dart';
-import 'package:traewelcross/components/profile_link_button.dart';
+import 'package:traewelcross/components/profile_navigation_button.dart';
 import 'package:traewelcross/config/config.dart';
 import 'package:traewelcross/l10n/app_localizations.dart';
 import 'package:traewelcross/utils/api_providers/api_models.dart' as models;
@@ -89,7 +89,7 @@ class MapStat extends StatelessWidget {
               enabled: true,
               children: uniqueUsers
                   .map(
-                    (user) => ProfileLinkButton(
+                    (user) => ProfileNavigationButton(
                       user: user.promoteToUser(),
                       enableNavigateToProfile: false,
                       action: ColorCircle(

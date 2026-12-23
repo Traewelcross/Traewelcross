@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:traewelcross/app.dart';
 import 'package:traewelcross/components/app_bar_title.dart';
 import 'package:traewelcross/components/attribution_layer.dart';
-import "package:traewelcross/components/profile_link_button.dart";
+import "package:traewelcross/components/profile_navigation_button.dart";
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -307,7 +307,7 @@ class _DetailedRideViewState extends State<DetailedRideView> {
                             enabled: asyncSnapshot.data!.isNotEmpty,
                             children: List.generate(
                               asyncSnapshot.data!.length,
-                              (int i) => ProfileLinkButton(
+                              (int i) => ProfileNavigationButton(
                                 user: asyncSnapshot.data![i],
                               ),
                             ),
@@ -350,7 +350,7 @@ class _DetailedRideViewState extends State<DetailedRideView> {
                             enabled: data.isNotEmpty,
                             children: List.generate(
                               data.length,
-                              (int i) => ProfileLinkButton(
+                              (int i) => ProfileNavigationButton(
                                 user: data[i].user.promoteToUser(),
                                 subTitle:
                                     "${data[i].checkin.origin.station.name} -> ${data[i].checkin.destination.station.name}",

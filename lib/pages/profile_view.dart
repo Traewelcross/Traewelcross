@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:simple_icons/simple_icons.dart';
+import 'package:traewelcross/components/alert_card.dart';
+import 'package:traewelcross/components/profile_link_button.dart';
 import 'package:traewelcross/components/ride_quick_view_wrapper.dart';
 import 'package:traewelcross/dialogs/account_switcher.dart';
 import 'package:traewelcross/utils/api_service.dart';
@@ -191,10 +194,9 @@ class ProfileStatsCard extends StatelessWidget {
                               launchMode: LaunchMode.externalApplication,
                             );
                           },
-                          icon: SvgPicture.asset(
-                            "icons/masto-logo-white.svg",
-                            width: 21,
-                            // ignore: deprecated_member_use
+                          icon: Icon(
+                            SimpleIcons.mastodon,
+                            size: 21,
                             color: Theme.of(context).colorScheme.primary,
                           ),
                           tooltip: "Mastodon",
@@ -274,24 +276,25 @@ class ProfileStatsCard extends StatelessWidget {
                       ),
                     ),
                   if (userInfo.followedBy)
-                    Card.filled(
-                      color: Color.alphaBlend(
-                        Colors.blue.withValues(alpha: 0.2),
-                        Theme.of(context).colorScheme.surface,
-                      ),
+                    AlertCard(
+                      text: AppLocalizations.of(
+                        context,
+                      )!.followedByNote(userInfo.displayName),
+                      type: .info,
+                    ),
+                    if(userInfo.profileLinks?.isNotEmpty == true)
+                    Card(
+                      color: SharedFunctions.secondCard(context),
                       child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Row(
+                        padding: const EdgeInsets.all(16),
+                        child: Wrap(
+                          spacing: 8,
+                          runAlignment: .center,
+                          alignment: .center,
+                          runSpacing: 4,
                           children: [
-                            const Icon(Icons.info),
-                            SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                AppLocalizations.of(
-                                  context,
-                                )!.followedByNote(userInfo.displayName),
-                              ),
-                            ),
+                            for(var link in userInfo.profileLinks!)
+                            ProfileLinkButton(link: link)
                           ],
                         ),
                       ),

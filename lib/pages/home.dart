@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:terminate_restart/terminate_restart.dart';
 import 'package:traewelcross/components/alert_card.dart';
 import 'package:traewelcross/components/dashboard.dart';
-import 'package:traewelcross/components/profile_link_button.dart';
+import 'package:traewelcross/components/profile_navigation_button.dart';
 import 'package:traewelcross/components/progress_bar.dart';
 import 'package:traewelcross/config/config.dart';
 import 'package:traewelcross/l10n/app_localizations.dart';
@@ -569,7 +569,7 @@ class _HomeState extends State<Home> {
                                           ),
                                         ),
                                       ] else ...[
-                                        ProfileLinkButton(
+                                        ProfileNavigationButton(
                                           user: results[i] as User,
                                           appendUsername: true,
                                         ),

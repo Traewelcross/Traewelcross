@@ -97,7 +97,6 @@ class User {
   }
 }
 
-//TODO: Show these in UI
 @JsonSerializable(fieldRename: .none)
 class ProfileLink {
   final String name;

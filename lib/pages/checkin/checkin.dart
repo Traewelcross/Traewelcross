@@ -10,7 +10,7 @@ import 'package:traewelcross/enums/http_request_types.dart';
 import 'package:traewelcross/pages/checkin/checkin_success.dart';
 import 'package:traewelcross/components/app_bar_title.dart';
 import 'package:traewelcross/components/main_scaffold.dart';
-import 'package:traewelcross/components/profile_link_button.dart';
+import 'package:traewelcross/components/profile_navigation_button.dart';
 import 'package:traewelcross/components/ride_icon_tag.dart';
 import 'package:traewelcross/components/time_override_field.dart';
 import 'package:traewelcross/enums/trip_type.dart';
@@ -643,7 +643,7 @@ class TrustedCheckInButton extends StatelessWidget {
                                                 }
                                               });
                                             },
-                                            title: ProfileLinkButton(
+                                            title: ProfileNavigationButton(
                                               user: user.promoteToUser(),
                                               enableNavigateToProfile: false,
                                             ),

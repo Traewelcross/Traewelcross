@@ -331,7 +331,7 @@ Map<String, dynamic> _$OperatorIdentifierToJson(OperatorIdentifier instance) =>
 
 Operator _$OperatorFromJson(Map<String, dynamic> json) => Operator(
   type: json['type'] as String,
-  uuid: json['uuid'] as String,
+  uuid: json['uuid'] as String?,
   name: json['name'] as String,
   identifiers: (json['identifiers'] as List<dynamic>?)
       ?.map((e) => OperatorIdentifier.fromJson(e as Map<String, dynamic>))

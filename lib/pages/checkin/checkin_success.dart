@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:traewelcross/components/app_bar_title.dart';
 import 'package:traewelcross/components/main_scaffold.dart';
-import 'package:traewelcross/components/profile_link_button.dart';
+import 'package:traewelcross/components/profile_navigation_button.dart';
 import 'package:traewelcross/l10n/app_localizations.dart';
 import 'package:traewelcross/app.dart';
 import 'package:traewelcross/components/alert_card.dart';
@@ -130,7 +130,7 @@ class CheckinSuccess extends StatelessWidget {
                         for (var user in statusInfo.alsoOnThisConnection!)
                           Padding(
                             padding: const EdgeInsets.fromLTRB(4, 0, 0, 0),
-                            child: ProfileLinkButton(
+                            child: ProfileNavigationButton(
                               user: user.user.promoteToUser(),
                               subTitle:
                                   "${user.checkin.origin.station.name} -> ${user.checkin.destination.station.name}",

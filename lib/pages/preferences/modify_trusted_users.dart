@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:traewelcross/components/main_scaffold.dart';
-import 'package:traewelcross/components/profile_link_button.dart';
+import 'package:traewelcross/components/profile_navigation_button.dart';
 import 'package:traewelcross/dialogs/add_trusted_user.dart';
 import 'package:traewelcross/l10n/app_localizations.dart';
 import 'package:traewelcross/utils/api_providers/api_models.dart';
@@ -97,7 +97,7 @@ class _ModifyTrustedUsersState extends State<ModifyTrustedUsers> {
               itemCount: asyncSnapshot.data!.length,
               itemBuilder: (context, index) {
                 TrustedUser user = asyncSnapshot.data![index];
-                return ProfileLinkButton(
+                return ProfileNavigationButton(
                   user: user.user.promoteToUser(),
                   subTitle: user.expiresAt != null
                       ? localize.expiresAt(

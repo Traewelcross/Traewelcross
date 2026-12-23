@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:traewelcross/components/app_bar_title.dart';
 import 'package:traewelcross/components/main_scaffold.dart';
-import 'package:traewelcross/components/profile_link_button.dart';
+import 'package:traewelcross/components/profile_navigation_button.dart';
 import 'package:traewelcross/l10n/app_localizations.dart';
 import 'package:traewelcross/utils/api_providers/api_models.dart';
 import 'package:traewelcross/utils/api_service.dart';
@@ -211,7 +211,7 @@ class _SocialUserList extends StatelessWidget {
           itemCount: asyncSnapshot.data!.length,
           itemBuilder: (context, index) {
             if (isFollower ?? false) {
-              return ProfileLinkButton(
+              return ProfileNavigationButton(
                 user: asyncSnapshot.data![index],
                 action: IconButton(
                   onPressed: () {
@@ -223,7 +223,7 @@ class _SocialUserList extends StatelessWidget {
               );
             }
             if (following ?? false) {
-              return ProfileLinkButton(
+              return ProfileNavigationButton(
                 user: asyncSnapshot.data![index],
                 action: IconButton(
                   onPressed: () {
@@ -235,7 +235,7 @@ class _SocialUserList extends StatelessWidget {
               );
             }
             if (request ?? false) {
-              return ProfileLinkButton(
+              return ProfileNavigationButton(
                 user: asyncSnapshot.data![index],
                 action: Row(
                   children: [
@@ -257,7 +257,7 @@ class _SocialUserList extends StatelessWidget {
                 ),
               );
             }
-            return ProfileLinkButton(user: asyncSnapshot.data![index]);
+            return ProfileNavigationButton(user: asyncSnapshot.data![index]);
           },
         );
       },

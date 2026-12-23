@@ -59,6 +59,7 @@ dependencies:
   flex_color_scheme: ^9.0.0
   snowfall_or_anythings: ^0.0.9
   screenshot: ^3.0.0
+  simple_icons: ^16.23.0
 
 dependency_overrides:
   oauth2:
