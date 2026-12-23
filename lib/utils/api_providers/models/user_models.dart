@@ -118,6 +118,8 @@ class LightUser {
   final String profilePicture;
   final LightUserMastodon? mastodon;
   final bool preventIndex;
+  final List<ProfileLink>? profileLinks;
+
   const LightUser({
     required this.id,
     required this.uuid,
@@ -125,6 +127,7 @@ class LightUser {
     required this.username,
     required this.profilePicture,
     this.mastodon,
+    this.profileLinks,
     required this.preventIndex,
   });
   factory LightUser.fromJson(Map<String, dynamic> json) =>

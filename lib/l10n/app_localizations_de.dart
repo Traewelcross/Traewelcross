@@ -1583,4 +1583,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sharePrefText => 'Immer als Text';
+
+  @override
+  String get tapHintEasterEgg0 =>
+      'Sorry, aber das ist nicht Arrakis und du bist kein Fremen. Hier gibt\'s keine Sandwürmer!//Falsche Einstellungen um den Entwicklermodus zu aktivieren!//Lass das! Manche Leute versuchen zu schlafen.//Es heißt \"Klopf auf Holz\", nicht \"Klopf auf Version\".//Nazis von der Straße fegen!//Wer wesentliche Freiheiten aufgibt, um eine geringfügige Sicherheit zu bewirken, verdient weder Freiheit, noch Sicherheit.//Mehrzweckeier//Kein Gott, kein Staat, kein Ticketautomat.//Gebt Nazis die Straße zurück, Stein für Stein.//Hier könnte ihre Werbung stehen!';
 }

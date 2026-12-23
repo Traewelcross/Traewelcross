@@ -146,6 +146,9 @@ LightUser _$LightUserFromJson(Map<String, dynamic> json) => LightUser(
   mastodon: json['mastodon'] == null
       ? null
       : LightUserMastodon.fromJson(json['mastodon'] as Map<String, dynamic>),
+  profileLinks: (json['profileLinks'] as List<dynamic>?)
+      ?.map((e) => ProfileLink.fromJson(e as Map<String, dynamic>))
+      .toList(),
   preventIndex: json['preventIndex'] as bool,
 );
 
@@ -157,6 +160,7 @@ Map<String, dynamic> _$LightUserToJson(LightUser instance) => <String, dynamic>{
   'profilePicture': instance.profilePicture,
   'mastodon': instance.mastodon,
   'preventIndex': instance.preventIndex,
+  'profileLinks': instance.profileLinks,
 };
 
 LightUserMastodon _$LightUserMastodonFromJson(Map<String, dynamic> json) =>

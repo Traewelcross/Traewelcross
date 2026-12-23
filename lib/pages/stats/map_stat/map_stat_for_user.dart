@@ -339,11 +339,12 @@ class DateSelectButton extends StatelessWidget {
     super.key,
     required this.statRange,
     required this.onNewDate,
+    this.maxDays,
   });
 
   final DateTimeRange<DateTime> statRange;
   final Function(DateTimeRange<DateTime> range) onNewDate;
-
+  final int? maxDays;
   @override
   Widget build(BuildContext context) {
     final localize = AppLocalizations.of(context)!;
@@ -351,7 +352,7 @@ class DateSelectButton extends StatelessWidget {
       onPressed: () async {
         final rangeSelect = await showDateRangePicker(
           context: context,
-          firstDate: DateTime.now().subtract(Duration(days: 365 * 5)),
+          firstDate: DateTime.now().subtract(Duration(days: maxDays ?? (365 * 5))),
           lastDate: DateTime.now(),
           initialDateRange: DateTimeRange(
             start: DateTime.now().subtract(Duration(days: 28)),

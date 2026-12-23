@@ -225,6 +225,8 @@ class _AccountPreferencesState extends State<AccountPreferences> {
                       border: OutlineInputBorder(),
                       prefixIcon: const Icon(Icons.format_quote),
                     ),
+                    maxLength: 255,
+                    maxLengthEnforcement: .enforced,
                   ),
                   Divider(),
                   const SizedBox(height: 8),

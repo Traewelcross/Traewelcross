@@ -37,6 +37,7 @@ class _PersonalStatsWrapState extends State<PersonalStatsWrap> {
     return Column(
       children: [
         DateSelectButton(
+          maxDays: 731,
           statRange: statRange,
           onNewDate: (r) {
             setState(() {

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -11,8 +13,23 @@ import 'package:url_launcher/url_launcher.dart';
 import '../l10n/app_localizations.dart';
 import '../components/license_viewer.dart';
 
-class AppInfo extends StatelessWidget {
+class AppInfo extends StatefulWidget {
   const AppInfo({super.key});
+
+  @override
+  State<AppInfo> createState() => _AppInfoState();
+}
+
+class _AppInfoState extends State<AppInfo> {
+  int tapCount = 0;
+  void _tapHint(AppLocalizations l){
+    tapCount++;
+    if(tapCount%7 == 0){
+      final strings = l.tapHintEasterEgg0.split("//");
+      SharedFunctions.sendSnackBar(strings[Random().nextInt(strings.length)]);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final localize = AppLocalizations.of(context)!;
@@ -86,7 +103,7 @@ class AppInfo extends StatelessWidget {
                     ),
                   ),
                   const Spacer(),
-                  ProviderInfo(),
+                  GestureDetector(onTap: () => _tapHint(localize), child: const ProviderInfo()),
                 ],
               ),
             ),

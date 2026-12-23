@@ -1574,4 +1574,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharePrefText => 'Always as text';
+
+  @override
+  String get tapHintEasterEgg0 =>
+      'Sorry, this ain\'t Arrakis and you\'re no Fremen. No sandworms to be found here!//Wrong settings to enable developer mode at!//Stop that! Some people want to sleep.//The saying is \"knock on wood\", not \"knock on version\".//Those who would give up essential Liberty, to purchase a little temporary Safety, deserve neither Liberty nor Safety.//Tired of tapping yet?//Your ad here!';
 }
