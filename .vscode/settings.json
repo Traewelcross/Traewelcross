@@ -2,4 +2,14 @@
     "arb-editor.suppressedWarnings": [
         "missing_metadata_for_key",
     ],
+    "emeraldwalk.runonsave": {
+        "commands": [
+            {
+                "match": "\\.arb$",
+                "cmd": "bash -c 'source ~/.bashrc && flutter gen-l10n'",
+                "isAsync": true,
+                "messageAfter": "Language files regenerated"
+            }
+        ]
+    }
 }

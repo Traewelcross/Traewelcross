@@ -1587,4 +1587,32 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tapHintEasterEgg0 =>
       'Sorry, aber das ist nicht Arrakis und du bist kein Fremen. Hier gibt\'s keine Sandwürmer!//Falsche Einstellungen um den Entwicklermodus zu aktivieren!//Lass das! Manche Leute versuchen zu schlafen.//Es heißt \"Klopf auf Holz\", nicht \"Klopf auf Version\".//Nazis von der Straße fegen!//Wer wesentliche Freiheiten aufgibt, um eine geringfügige Sicherheit zu bewirken, verdient weder Freiheit, noch Sicherheit.//Mehrzweckeier//Kein Gott, kein Staat, kein Ticketautomat.//Gebt Nazis die Straße zurück, Stein für Stein.//Hier könnte ihre Werbung stehen!';
+
+  @override
+  String get importRide => 'Import ride';
+
+  @override
+  String get importRideWhatsThis => 'What\'s this?';
+
+  @override
+  String get importRideExplain =>
+      'Here, you can import rides/travel itineraries created in external apps. Currenly supported apps are:\n- DB Navigator (Deutsche Bahn)\n- ÖBB Scotty (Österreichische Bundesbahn)\nYou can skip this page by sharing the Text containing a supported link with Träwelcross through the sharing dialog!';
+
+  @override
+  String get importRideExperimental =>
+      'This is, and most likely always will be, an experimental feature. Operators may change their APIs at will. Also, while very unlikely, operators could block your IP for whatever reason. While you should be fine, proceed at own risk!';
+
+  @override
+  String get importRideTextFieldHint => 'Paste link/text containing link';
+
+  @override
+  String get importRideNoURLFound =>
+      'No URL was found in the pasted text. Please try only pasting the URL instead.';
+
+  @override
+  String get importRideNotSupported =>
+      'The first found URL doesn\'t seem to be a URL that comes from a supported operator.';
+
+  @override
+  String get sorry => 'Sorry!';
 }

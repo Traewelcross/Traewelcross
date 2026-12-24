@@ -48,4 +48,8 @@ enum DepartTypes {
 
   @override
   String toString() => value;
+
+  static DepartTypes fromValue(String val) {
+    return DepartTypes.values.firstWhere((e) => e.value.toLowerCase() == val.toLowerCase());
+  }
 }

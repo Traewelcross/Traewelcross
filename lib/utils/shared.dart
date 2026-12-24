@@ -12,6 +12,8 @@ import 'package:traewelcross/config/config.dart';
 import 'package:traewelcross/l10n/app_localizations.dart';
 import 'package:traewelcross/push_notify/push_common.dart';
 import 'package:traewelcross/utils/api_providers/api_models.dart';
+import 'package:traewelcross/utils/api_providers/external/importer/db_importer.dart';
+import 'package:traewelcross/utils/api_providers/external/importer/importer.dart';
 import 'package:traewelcross/utils/api_service.dart';
 import 'package:traewelcross/utils/custom_providers.dart';
 import 'package:traewelcross/utils/authentication.dart';
@@ -25,6 +27,8 @@ import 'package:material_ui/material_ui.dart';
 import "package:path/path.dart" as p;
 
 late final PushManager globalPushManager;
+
+const Map<String, Importer> acceptedImportHosts = {"bahn.de": DbImporter(), "www.bahn.de": DbImporter(), /*"fahrplan.oebb.at": DbImporter(),*/};
 
 final getIt = GetIt.instance;
 

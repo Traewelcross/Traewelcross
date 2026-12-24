@@ -100,7 +100,7 @@ class StatisticsApiProvider {
     return points;
   }
 
-  Future<StatisticsPersonal> getPersonalStatistics(
+Future<StatisticsPersonal> getPersonalStatistics(
     DateTimeRange<DateTime> range,
   ) async {
     final response = await _api.request(

@@ -13,6 +13,7 @@ import 'package:traewelcross/config/config.dart';
 import 'package:traewelcross/l10n/app_localizations.dart';
 import 'package:traewelcross/pages/checkin/select_connection.dart';
 import 'package:traewelcross/pages/login/oauth_login.dart';
+import 'package:traewelcross/pages/ride_import/ride_import_begin.dart';
 import 'package:traewelcross/pages/testpad.dart';
 import 'package:traewelcross/utils/api_providers/api_models.dart';
 import 'package:traewelcross/utils/api_service.dart';
@@ -53,7 +54,9 @@ class _HomeState extends State<Home> {
       ),
     );
   }
-
+  void _openImport() {
+    Navigator.push(context, MaterialPageRoute(builder: (ctx) => RideImportBegin()));
+  }
   Future<void> _checkInGPSStation() async {
     if (!mounted || isLocating) return;
     setState(() {
@@ -442,31 +445,38 @@ class _HomeState extends State<Home> {
                                   strokeWidth: 8,
                                 ),
                               )
-                            : IconButton(
-                                onPressed: () async {
-                                  try {
-                                    await _checkInGPSStation().timeout(
-                                      Duration(seconds: 15),
-                                    );
-                                  } on TimeoutException {
-                                    if (!context.mounted) return;
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        content: Text(
-                                          AppLocalizations.of(
-                                            context,
-                                          )!.geoLocationTookTooLong,
-                                        ),
-                                        duration: Duration(seconds: 6),
-                                      ),
-                                    );
-                                    setState(() {
-                                      isLocating = false;
-                                    });
-                                  }
-                                },
-                                icon: const Icon(Icons.my_location),
-                              ),
+                            : Row(
+                              mainAxisSize: .min,
+                              spacing: 4,
+                              children: [
+                                IconButton(onPressed: () => _openImport(), icon: const Icon(Icons.file_download_outlined)),
+                                IconButton(
+                                    onPressed: () async {
+                                      try {
+                                        await _checkInGPSStation().timeout(
+                                          Duration(seconds: 15),
+                                        );
+                                      } on TimeoutException {
+                                        if (!context.mounted) return;
+                                        ScaffoldMessenger.of(context).showSnackBar(
+                                          SnackBar(
+                                            content: Text(
+                                              AppLocalizations.of(
+                                                context,
+                                              )!.geoLocationTookTooLong,
+                                            ),
+                                            duration: Duration(seconds: 6),
+                                          ),
+                                        );
+                                        setState(() {
+                                          isLocating = false;
+                                        });
+                                      }
+                                    },
+                                    icon: const Icon(Icons.my_location),
+                                  ),
+                              ],
+                            ),
                       ),
                     ),
                   ),

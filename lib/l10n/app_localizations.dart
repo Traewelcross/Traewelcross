@@ -2824,6 +2824,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sorry, this ain\'t Arrakis and you\'re no Fremen. No sandworms to be found here!//Wrong settings to enable developer mode at!//Stop that! Some people want to sleep.//The saying is \"knock on wood\", not \"knock on version\".//Those who would give up essential Liberty, to purchase a little temporary Safety, deserve neither Liberty nor Safety.//Tired of tapping yet?//Your ad here!'**
   String get tapHintEasterEgg0;
+
+  /// No description provided for @importRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Import ride'**
+  String get importRide;
+
+  /// No description provided for @importRideWhatsThis.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s this?'**
+  String get importRideWhatsThis;
+
+  /// No description provided for @importRideExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Here, you can import rides/travel itineraries created in external apps. Currenly supported apps are:\n- DB Navigator (Deutsche Bahn)\n- ÖBB Scotty (Österreichische Bundesbahn)\nYou can skip this page by sharing the Text containing a supported link with Träwelcross through the sharing dialog!'**
+  String get importRideExplain;
+
+  /// No description provided for @importRideExperimental.
+  ///
+  /// In en, this message translates to:
+  /// **'This is, and most likely always will be, an experimental feature. Operators may change their APIs at will. Also, while very unlikely, operators could block your IP for whatever reason. While you should be fine, proceed at own risk!'**
+  String get importRideExperimental;
+
+  /// No description provided for @importRideTextFieldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste link/text containing link'**
+  String get importRideTextFieldHint;
+
+  /// No description provided for @importRideNoURLFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No URL was found in the pasted text. Please try only pasting the URL instead.'**
+  String get importRideNoURLFound;
+
+  /// No description provided for @importRideNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'The first found URL doesn\'t seem to be a URL that comes from a supported operator.'**
+  String get importRideNotSupported;
+
+  /// No description provided for @sorry.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorry!'**
+  String get sorry;
 }
 
 class _AppLocalizationsDelegate
