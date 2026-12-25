@@ -987,11 +987,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get secondCheckInSuccess =>
-      'Dieser Check-in wurde in zwei Teilen durchgeführt. Beide Teile deiner Reise wurden erfolgreich eingecheckt. Bitte beachte, dass du für deinen zweiten Teil eventuell nicht die volle Punktzahl erreicht hast, je nachdem, wann die Linie sich ändert und der zweite Check-in anfängt';
+      'Dieser Check-in wurde in zwei oder mehr Teilen durchgeführt. Die Teile deiner Reise wurden erfolgreich eingecheckt. Bitte beachte, dass du für deine Teile eventuell nicht die volle Punktzahl erreicht hast, je nachdem, wann die jeweilligen Reisen beginnen';
 
   @override
   String get secondCheckInFailure =>
-      'Dieser Check-in sollte in zwei Teilen durchgeführt werden. Allerdings kam es beim Check-in des zweiten Teils deiner Reise zu einem Fehler. Bitte checke diesen Teil manuell ein.';
+      'Dieser Check-in sollte in zwei oder mehr Teilen durchgeführt werden. Allerdings kam es beim Check-in von mindestens einem Teil deiner Reise zu einem Fehler. Bitte checke diese(n) Teil(e) manuell ein.';
 
   @override
   String get replaceWithDefaultText => 'Mit Standardtext ersetzen';
@@ -1589,30 +1589,66 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sorry, aber das ist nicht Arrakis und du bist kein Fremen. Hier gibt\'s keine Sandwürmer!//Falsche Einstellungen um den Entwicklermodus zu aktivieren!//Lass das! Manche Leute versuchen zu schlafen.//Es heißt \"Klopf auf Holz\", nicht \"Klopf auf Version\".//Nazis von der Straße fegen!//Wer wesentliche Freiheiten aufgibt, um eine geringfügige Sicherheit zu bewirken, verdient weder Freiheit, noch Sicherheit.//Mehrzweckeier//Kein Gott, kein Staat, kein Ticketautomat.//Gebt Nazis die Straße zurück, Stein für Stein.//Hier könnte ihre Werbung stehen!';
 
   @override
-  String get importRide => 'Import ride';
+  String get importRide => 'Fahrt importieren';
 
   @override
-  String get importRideWhatsThis => 'What\'s this?';
+  String get importRideWhatsThis => 'Was ist das?';
 
   @override
   String get importRideExplain =>
-      'Here, you can import rides/travel itineraries created in external apps. Currenly supported apps are:\n- DB Navigator (Deutsche Bahn)\n- ÖBB Scotty (Österreichische Bundesbahn)\nYou can skip this page by sharing the Text containing a supported link with Träwelcross through the sharing dialog!';
+      'Hier kannst du Reisen bzw. Fahrten importieren, die in externen Apps erstellt wurden. Aktuell unterstützte Apps sind:\n-DB Navigator (Deutsche Bahn)\n-ÖBB Scotty (Österreichische Bundesbahn) (coming soon)\nDu kannst deine Verbindung auch direkt mit Träwelcross teilen und so diese Seite überspringen!';
 
   @override
   String get importRideExperimental =>
-      'This is, and most likely always will be, an experimental feature. Operators may change their APIs at will. Also, while very unlikely, operators could block your IP for whatever reason. While you should be fine, proceed at own risk!';
+      'Dieses Feature ist experimentell und wird es wohl auch immer bleiben. Betreiber könnnen ihere APIs ohne Ankündigen verändern. Auch wenn alles funktionieren sollte, handelst du auf eigenes Risiko!';
 
   @override
-  String get importRideTextFieldHint => 'Paste link/text containing link';
+  String get importRideTextFieldHint => 'Link/Text mit Link hier einfügen';
 
   @override
   String get importRideNoURLFound =>
-      'No URL was found in the pasted text. Please try only pasting the URL instead.';
+      'Im eingefügten Text konnte keine URL gefunden werden. Bitte probiere nur den Link einzufügen';
 
   @override
   String get importRideNotSupported =>
-      'The first found URL doesn\'t seem to be a URL that comes from a supported operator.';
+      'Die erste gefundene URL scheint keine unterstüzte zu sein.';
 
   @override
-  String get sorry => 'Sorry!';
+  String get sorry => 'Entschuldigung!';
+
+  @override
+  String get importRideWaiting =>
+      'Deine Reisedaten werden abgefragt und den Daten deines Check-in Providers zugeordnet. Bitte warte...';
+
+  @override
+  String get importRideFailure =>
+      'Entschuldige, aber Träwelcross konnte deine Reisedaten nicht importieren. Denn:';
+
+  @override
+  String get importRideFailureNoStationNameMatch =>
+      'Mindestens einmal konnte ein Stationsname, der vom Drittanbieter zur Verfügung gestellt wurde, keiner Station deines Check-in Providers zugeordnet werden.';
+
+  @override
+  String get importRideFailureNoLineNameMatch =>
+      'Mindestens einmal konnte ein Linienname, der vom Drittanbierter zur Verfügung gestellt wurde, an einer Abfahrtshaltestelle nicht gefunden werden. Das kann passieren, wenn der Linienname bei deinem Check-in Provider zu stark von dem Namen beim Drittanbierter abweicht.';
+
+  @override
+  String get importRideFailureUnexpectedResponse =>
+      'Mindestens einmal hat die API des Drittanbieters hat eine unerwartete Antwort gelieftert!';
+
+  @override
+  String get importRideFailureNoLineWithStation =>
+      'Mindestens eine Linie auf deiner Reise hält, zumindest nach deinem Check-in Provider, nicht dort, wo sie laut Drittanbieter halten soll. Das kann passieren, wenn die Linie Zusatzhalte macht, über die der Check-in Provider nicht Bescheid weiß. Es kann auch sein, das Träwelcross die Stationen falsch zugeordnet hat.';
+
+  @override
+  String get importRideFailureListEmpty =>
+      'Aus irgendeinem Grund ist, obwohl der eigentliche Import nicht fehschlug, deine Liste deiner Verbindungen leer. Daher kannst du diese Fahrt nicht importieren.';
+
+  @override
+  String get importRideSuccess =>
+      'Reisedaten erfolgreich übernommen. Siehe unten, welche Check-ins geplant sind. Beachte, dass manchmal Stationen/Liniennamen stark zwischen Check-in Provider und Drittanbieter abweichen. Daher kann Träwelcross nur vermuten.';
+
+  @override
+  String get importRideSemiSuccess =>
+      'Reisedaten nicht komplett erfolgreich übernommen. Siehe unten, welche Check-ins du machen kannst. Fehler sind aufgetreten und manche Teile deiner Reise fehlen wahrscheinlich.';
 }

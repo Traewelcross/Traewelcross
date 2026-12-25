@@ -1,16 +1,20 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:traewelcross/utils/api_providers/api_models.dart';
 import 'package:traewelcross/utils/api_providers/external/importer/importer.dart';
 import 'package:traewelcross/utils/api_service.dart';
-import 'package:traewelcross/utils/check_in_info.dart';
 import "package:http/http.dart" as http;
 import 'package:traewelcross/utils/shared.dart';
 
 class DbImporter implements Importer {
   const DbImporter();
   @override
-  Future<List<CheckInInfo>> fetchRides(Uri uri) async {
+  Future<ImportResult> fetchRides(Uri uri) async {
+    final result = ImportResult(
+      checkIns: List.empty(growable: true),
+      errorsOccured: {},
+    );
     final uuid = uri.queryParameters["vbid"];
     final api = getIt<ApiService>();
     if (uuid!.length != 36) {
@@ -22,7 +26,12 @@ class DbImporter implements Importer {
     );
     if (recon.statusCode != 200)
       return Future.error(ImportErrorTypes.unexpectedResponse);
-    final reconString = jsonDecode(recon.body)["hinfahrtRecon"];
+    String reconString;
+    try {
+      reconString = jsonDecode(recon.body)["hinfahrtRecon"];
+    } catch (e) {
+      return Future.error(ImportErrorTypes.unexpectedResponse);
+    }
     final connectionRequest = await client.post(
       Uri.parse("https://www.bahn.de/web/api/angebote/recon"),
       body: jsonEncode({
@@ -44,52 +53,104 @@ class DbImporter implements Importer {
     );
     if (connectionRequest.statusCode != 201)
       return Future.error(ImportErrorTypes.unexpectedResponse);
-    final connections = jsonDecode(
-      connectionRequest.body,
-    )["verbindungen"][0]["verbindungsAbschnitte"];
-    List<CheckInInfo> checkIns = .empty(growable: true);
+    dynamic connections;
+    try {
+      connections = jsonDecode(
+        connectionRequest.body,
+      )["verbindungen"][0]["verbindungsAbschnitte"];
+    } catch (_) {
+      return Future.error(ImportErrorTypes.unexpectedResponse);
+    }
     for (var journeyLeg in connections) {
-      final startStation = await api.station.autocomplete(
+      if (journeyLeg["verkehrsmittel"]["typ"] == "WALK") continue;
+      List<Station> startStation = await api.station.autocomplete(
         query: journeyLeg["startHalt"]["name"],
       );
-      final endStation = await api.station.autocomplete(
+      List<Station> endStation = await api.station.autocomplete(
         query: journeyLeg["zielHalt"]["name"],
       );
       if (startStation.isEmpty || endStation.isEmpty) {
-        return Future.error(ImportErrorTypes.noStationNameMatch);
+        result.errorsOccured.add(ImportErrorTypes.noStationNameMatch);
+        continue;
       }
-      final line = await api.station.getDepartures(
-        stationId: startStation.first.id,
-        when: DateTime.parse(journeyLeg["startHalt"]["abfahrt"]["sollzeit"]),
-        type: .all,
+      startStation = ImportHelper.fuzzySort(
+        startStation,
+        journeyLeg["startHalt"]["name"],
       );
-      final matches = MatchResult.matchCandidates([
-        journeyLeg["verkehrsmittel"]["kurzText"],
-        journeyLeg["verkehrsmittel"]["mittelText"],
-        journeyLeg["verkehrsmittel"]["langText"],
-      ], line.map<String>((d) => d.line!.name!).toList());
-      Departure usedLine = line.firstWhere(
-        (d) => d.line!.name == matches.first.candidate,
+      endStation = ImportHelper.fuzzySort(
+        endStation,
+        journeyLeg["zielHalt"]["name"],
       );
-      checkIns.add(
+      Departure? usedLine;
+      for(int i = 0; i < min(3, startStation.length); i++){
+        usedLine = await getUsedLine(startStation, endStation, journeyLeg, i);
+        if(usedLine != null){
+          break;
+        }
+      }
+      if (usedLine == null) {
+        result.errorsOccured.add(ImportErrorTypes.noLineWithStation);
+        continue;
+      }
+      result.checkIns.add(
         .new(
           destination: endStation.first.name,
           destinationId: endStation.first.id,
-          departure: startStation.first.name,
-          departureId: startStation.first.id,
-          departureTime: journeyLeg["startHalt"]["abfahrt"]["sollzeit"],
-          plannedDeparture: journeyLeg["startHalt"]["abfahrt"]["sollzeit"],
-          plannedArrival: journeyLeg["zielHalt"]["ankunft"]["sollzeit"],
-          category: journeyLeg["verkehrsmittel"]["produktGattung"],
+          departure: usedLine.station.name,
+          departureId: usedLine.station.id,
+          departureTime: usedLine.plannedWhen,
+          plannedDeparture: usedLine.plannedWhen,
+          category: journeyLeg["verkehrsmittel"]["produktGattung"]
+              .toLowerCase(),
           lineName: usedLine.line!.name!,
           tripId: usedLine.tripId,
           attachToLastToot: false,
-          arrivalTime: journeyLeg["zielHalt"]["ankunft"]["echtzeit"],
+          plannedArrival: DateTime.parse(journeyLeg["zielHalt"]["ankunft"]["sollzeit"]).toUtc().toIso8601String(),
+          arrivalTime: DateTime.parse(journeyLeg["zielHalt"]["ankunft"]["sollzeit"]).toUtc().toIso8601String(),
           visibility: .private,
-          toot: false
+          toot: false,
         ),
       );
     }
-    return checkIns;
+    return result;
+  }
+
+  Future<Departure?> getUsedLine(
+    List<Station> startStation,
+    List<Station> endStation,
+    dynamic journeyLeg,
+    int startStationIdx,
+  ) async {
+    final api = getIt<ApiService>();
+    final line = await api.station.getDepartures(
+      stationId: startStation[startStationIdx].id,
+      when: DateTime.parse(journeyLeg["startHalt"]["abfahrt"]["sollzeit"]),
+      type: .all,
+    );
+    final matches = MatchResult.matchCandidates([
+      journeyLeg["verkehrsmittel"]["kurzText"],
+      journeyLeg["verkehrsmittel"]["mittelText"],
+      journeyLeg["verkehrsmittel"]["langText"],
+    ], line.map<String>((d) => d.line!.name!).toList());
+    matches.sort((a, b) => a.score.compareTo(b.score));
+    Departure? usedLine;
+    for (var match in matches.reversed) {
+      Departure testLine = line.firstWhere(
+        (d) => d.line!.name == match.candidate,
+      );
+      final stops = await api.train.getTrip(
+        tripId: testLine.tripId,
+        lineName: testLine.line!.name!,
+        startStopId: startStation[startStationIdx].id,
+      );
+      if (stops.stopovers
+          .where((stopover) => stopover.station.id == endStation.first.id)
+          .isNotEmpty) {
+        usedLine = testLine;
+        break;
+      }
+      await Future.delayed(Duration(milliseconds: 50));
+    }
+    return usedLine;
   }
 }

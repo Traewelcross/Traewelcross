@@ -27,7 +27,7 @@ class ProfilePicture extends StatelessWidget {
                   "Traewelcross/${const String.fromEnvironment("TC_VERSION", defaultValue: "1.9.0")} (https://github.com/traewelcross/traewelcross; traewelcross.de)",
             },
             imageUrl: imageUrl ?? "",
-            errorWidget: (context, url, error) => const Icon(Icons.error),
+            errorWidget: (context, url, error) => imageUrl == "rideimport" ? const Icon(Icons.account_circle) : const Icon(Icons.error),
             placeholder: (context, url) => const Icon(Icons.account_circle),
           ),
         ),

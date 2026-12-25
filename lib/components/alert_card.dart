@@ -8,6 +8,7 @@ class AlertCard extends StatelessWidget {
     super.key,
     required this.text,
     required this.type,
+    this.child,
     this.url,
     this.title,
     this.size,
@@ -16,6 +17,7 @@ class AlertCard extends StatelessWidget {
   final String text;
   final AlertTypes type;
   final String? url;
+  final Widget? child;
   final String? title;
   final double? size;
   @override
@@ -66,13 +68,13 @@ class AlertCard extends StatelessWidget {
                 ],
               ),
               const Divider(height: 4),
-              Text(text),
+              if (child != null) child! else Text(text),
             ] else ...[
               Row(
                 children: [
                   icon,
                   const SizedBox(width: 8),
-                  Expanded(child: Text(text)),
+                  if (child != null) child! else Expanded(child: Text(text)),
                 ],
               ),
             ],

@@ -1796,13 +1796,13 @@ abstract class AppLocalizations {
   /// No description provided for @secondCheckInSuccess.
   ///
   /// In en, this message translates to:
-  /// **'This check-in was done in two parts, both were successful. Please note that you may not have received full points for your second check-in, depending on where the train changes and the second check-in starts.'**
+  /// **'This check-in was done in two or more parts, all were successful. Please note that you may not have received full points for your check-ins, depending on when each journey starts.'**
   String get secondCheckInSuccess;
 
   /// No description provided for @secondCheckInFailure.
   ///
   /// In en, this message translates to:
-  /// **'This check-in was supposed to be done in two parts, however the second check-in failed. Please check-in the missing part of your journey manually'**
+  /// **'This check-in was supposed to be done in two or more parts, however the at least one check-in failed. Please check-in the missing part(s) of your journey manually.'**
   String get secondCheckInFailure;
 
   /// No description provided for @replaceWithDefaultText.
@@ -2840,13 +2840,13 @@ abstract class AppLocalizations {
   /// No description provided for @importRideExplain.
   ///
   /// In en, this message translates to:
-  /// **'Here, you can import rides/travel itineraries created in external apps. Currenly supported apps are:\n- DB Navigator (Deutsche Bahn)\n- ÖBB Scotty (Österreichische Bundesbahn)\nYou can skip this page by sharing the Text containing a supported link with Träwelcross through the sharing dialog!'**
+  /// **'Here, you can import rides/travel itineraries created in external apps. Currenly supported apps are:\n- DB Navigator (Deutsche Bahn)\n- ÖBB Scotty (Österreichische Bundesbahn) (coming soon)\nYou can skip this page by sharing the Text containing a supported link with Träwelcross through the sharing dialog!'**
   String get importRideExplain;
 
   /// No description provided for @importRideExperimental.
   ///
   /// In en, this message translates to:
-  /// **'This is, and most likely always will be, an experimental feature. Operators may change their APIs at will. Also, while very unlikely, operators could block your IP for whatever reason. While you should be fine, proceed at own risk!'**
+  /// **'This is, and most likely always will be, an experimental feature. Operators may change their APIs at will. While you should be fine, proceed at own risk!'**
   String get importRideExperimental;
 
   /// No description provided for @importRideTextFieldHint.
@@ -2872,6 +2872,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sorry!'**
   String get sorry;
+
+  /// No description provided for @importRideWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey data is being fetched and mapped to your check-in provider. Please wait...'**
+  String get importRideWaiting;
+
+  /// No description provided for @importRideFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorry, Träwelcross failed to import this ride. This is because:'**
+  String get importRideFailure;
+
+  /// No description provided for @importRideFailureNoStationNameMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'At least once a name of a stop that was provided by the 3rd party app couldn\'t be mapped to a stop provided by your check-in provider.'**
+  String get importRideFailureNoStationNameMatch;
+
+  /// No description provided for @importRideFailureNoLineNameMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'At least once a line name provided by the 3rd party app couldn\'t be found at that time at a departure stop. This happens when a line has a significantly different name with the 3rd party compared to your check-in provider!'**
+  String get importRideFailureNoLineNameMatch;
+
+  /// No description provided for @importRideFailureUnexpectedResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'At least once did the operators\' API return an unexpected response or status code.'**
+  String get importRideFailureUnexpectedResponse;
+
+  /// No description provided for @importRideFailureNoLineWithStation.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one line on your journey doesn\'t stop at a stop it\'s supposed to stop at, according to the 3rd party app. This may happen when a line does extra stops that the check-in provider doesn\'t know of. It might also be because Träwelcross matched the wrong stops on accident.'**
+  String get importRideFailureNoLineWithStation;
+
+  /// No description provided for @importRideFailureListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorry, the mapped journey is empty. This can happen when no leg of the journey could be imported. Therefore, you cannot import this ride.'**
+  String get importRideFailureListEmpty;
+
+  /// No description provided for @importRideSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey successfully imported. See below for what check-ins will be made. Note that because sometimes the station and line names deriviate between check-in provider and 3rd party operator, Träwelcross can only make an educated guess!'**
+  String get importRideSuccess;
+
+  /// No description provided for @importRideSemiSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey semi-successfully imported. See below for which check-ins can be made. Errors occured and some parts of your journey are very likely missing.'**
+  String get importRideSemiSuccess;
 }
 
 class _AppLocalizationsDelegate

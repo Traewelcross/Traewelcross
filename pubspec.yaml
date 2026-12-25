@@ -60,6 +60,7 @@ dependencies:
   snowfall_or_anythings: ^0.0.9
   screenshot: ^3.0.0
   simple_icons: ^16.23.0
+  fuzzywuzzy: ^1.2.0
 
 dependency_overrides:
   oauth2:

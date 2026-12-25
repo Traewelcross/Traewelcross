@@ -1,14 +1,67 @@
 
+import 'package:fuzzywuzzy/fuzzywuzzy.dart';
+
+import 'package:traewelcross/utils/api_providers/api_models.dart';
 import 'package:traewelcross/utils/check_in_info.dart';
 
 abstract class Importer {
-  Future<List<CheckInInfo>> fetchRides(Uri uri);
+  Future<ImportResult> fetchRides(Uri uri);
+}
+
+class ImportResult {
+  List<CheckInInfo> checkIns;
+  Set<ImportErrorTypes> errorsOccured;
+  ImportResult({
+    required this.checkIns,
+    required this.errorsOccured,
+  });
+}
+
+class ImportHelper {
+  static final exp = RegExp(r"[\(\),]");
+  static final spaceRepeat = RegExp(r"( )\1{1,}");
+  static final spaceRemover = RegExp(r"( )\1{0,}");
+  static const replacementMap = {
+    "hauptbahnhof": "hbf",
+    "münchen hbf gl.5-10": "münchen hbf" 
+  };
+  static const Map<String, Station> manualMap = {
+    "hamburg hbf": .new(id: 3, name: "Hamburg Hbf", latitude: 0, longitude: 0, areas: null, identifiers: null),
+    "westerland sylt ": .new(id: 168901147, name: "Westerland(Sylt) ZOB/Bahnhof", latitude: 0, longitude: 0, areas: null, identifiers: null)
+  };
+  static final mapPattern = RegExp(replacementMap.keys.map(RegExp.escape).join("|"));
+  static List<Station> fuzzySort(List<Station> listToSort, String nameToMatch){
+    // Remove special characters from name, remove spaces & go lowercase
+    nameToMatch = nameToMatch.replaceAll(exp, " ");
+    nameToMatch = nameToMatch.replaceAll(spaceRepeat, " ");
+    nameToMatch = nameToMatch.toLowerCase();
+    // Apply replacements
+    nameToMatch = nameToMatch.replaceAllMapped(mapPattern, (match) => replacementMap[match.group(0)!]!);
+    if(manualMap.containsKey(nameToMatch)){
+      return [manualMap[nameToMatch]!];
+    }
+    Map<Station, int> stationScoreMap = {};
+    for(Station station in listToSort){
+      String name = station.name;
+      name = name.replaceAll(exp, " ");
+      name = name.replaceAll(spaceRepeat, " ");
+      name = name.toLowerCase();
+      name = name.replaceAllMapped(mapPattern, (match) => replacementMap[match.group(0)!]!);
+      final score = tokenSortRatio(name, nameToMatch);
+      stationScoreMap[station] = score;
+    }
+    final entries = stationScoreMap.entries.toList();
+    entries.sort((a,b) => a.value.compareTo(b.value));
+    final sorted =  (entries.map<Station>((e) => e.key)).toList().reversed.toList();
+    return sorted;
+  }
 }
 
 enum ImportErrorTypes {
   noStationNameMatch,
   noLineNameMatch,
   unexpectedResponse,
+  noLineWithStation,
 }
 
 class ParsedLine {
@@ -24,18 +77,28 @@ class ParsedLine {
   });
   bool get hasTrip => trip.isNotEmpty;
   bool get hasLine => line.isNotEmpty;
+
+  @override
+  String toString(){
+    return "$prefix/$line/$trip ($raw)";
+  }
     static final RegExp linePattern = RegExp(
       r'^\s*([A-Za-zÄÖÜäöüß]*)\s*[-_]?(\d*)\s*(?:\(([^)]+)\))?\s*$',
     );
   factory ParsedLine.parseLine(String text) {
+    const forbiddenPrefixes = ["STR", "STB", "BUS"];
     final match = linePattern.firstMatch(text);
     if (match == null) {
       final cleaned = text.trim().toUpperCase().replaceAll(RegExp(r"\s+"), " ");
       return ParsedLine(raw: text, prefix: cleaned, line: "", trip: "");
     }
-    final prefix = (match.group(1) ?? "").toUpperCase();
+    String prefix = (match.group(1) ?? "").toUpperCase();
     final line = match.group(2) ?? "";
     final trip = (match.group(3) ?? "").trim();
+    if (forbiddenPrefixes.contains(prefix)){
+      print("forbidden prefix");
+      prefix = "";
+    }
     return ParsedLine(raw: text, prefix: prefix, line: line, trip: trip);
   }
   (int score, int exactParts)? score(ParsedLine candidate){
