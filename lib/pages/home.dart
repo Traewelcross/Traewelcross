@@ -13,7 +13,6 @@ import 'package:traewelcross/config/config.dart';
 import 'package:traewelcross/l10n/app_localizations.dart';
 import 'package:traewelcross/pages/checkin/select_connection.dart';
 import 'package:traewelcross/pages/login/oauth_login.dart';
-import 'package:traewelcross/pages/ride_import/ride_import_begin.dart';
 import 'package:traewelcross/pages/testpad.dart';
 import 'package:traewelcross/utils/api_providers/api_models.dart';
 import 'package:traewelcross/utils/api_service.dart';
@@ -53,9 +52,6 @@ class _HomeState extends State<Home> {
             SelectConnection(stationId: station.id, stationName: station.name),
       ),
     );
-  }
-  void _openImport() {
-    Navigator.push(context, MaterialPageRoute(builder: (ctx) => RideImportBegin()));
   }
   Future<void> _checkInGPSStation() async {
     if (!mounted || isLocating) return;
@@ -449,7 +445,6 @@ class _HomeState extends State<Home> {
                               mainAxisSize: .min,
                               spacing: 4,
                               children: [
-                                IconButton(onPressed: () => _openImport(), icon: const Icon(Icons.file_download_outlined)),
                                 IconButton(
                                     onPressed: () async {
                                       try {

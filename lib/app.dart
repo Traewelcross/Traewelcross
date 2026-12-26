@@ -23,6 +23,7 @@ import 'package:traewelcross/pages/login/oauth_login.dart';
 import 'package:traewelcross/pages/on_the_move.dart';
 import 'package:traewelcross/pages/preferences/preferences.dart';
 import 'package:traewelcross/pages/profile_view.dart';
+import 'package:traewelcross/pages/ride_import/ride_import_begin.dart';
 import 'package:traewelcross/pages/stats/statistics.dart';
 import 'package:traewelcross/pages/tickets/ticket_list.dart';
 import 'package:traewelcross/pages/unavailable_service.dart';
@@ -215,8 +216,11 @@ class _AppHomeState extends State<AppHome> {
             duration: .new(seconds: 5),
           );
         }
-        if(config.christmas.active && !config.christmas.hideStartupMessage){
-          SharedFunctions.sendSnackBar( AppLocalizations.of(context)!.jollyModeActive,duration: .new(seconds: 5),);
+        if (config.christmas.active && !config.christmas.hideStartupMessage) {
+          SharedFunctions.sendSnackBar(
+            AppLocalizations.of(context)!.jollyModeActive,
+            duration: .new(seconds: 5),
+          );
         }
       }
     });
@@ -396,6 +400,13 @@ class _ChromeState extends State<Chrome> {
               ),
               icon: const Icon(Icons.qr_code),
             ),
+          IconButton(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (ctx) => RideImportBegin()),
+            ),
+            icon: const Icon(Icons.file_download_outlined),
+          ),
         ],
       ),
       _Tab(
@@ -709,13 +720,20 @@ class HomeTitle extends WatchingWidget {
 }
 
 class TraewelcrossLogo extends StatelessWidget {
-  const TraewelcrossLogo({super.key, required this.value, this.style, this.width});
+  const TraewelcrossLogo({
+    super.key,
+    required this.value,
+    this.style,
+    this.width,
+  });
   final double value;
   final TextStyle? style;
   final double? width;
   @override
   Widget build(BuildContext context) {
-  final defaultStyle = TextStyle(color: Theme.of(context).colorScheme.primary);
+    final defaultStyle = TextStyle(
+      color: Theme.of(context).colorScheme.primary,
+    );
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -732,10 +750,7 @@ class TraewelcrossLogo extends StatelessWidget {
             widthFactor: value,
             child: Opacity(
               opacity: value,
-              child: Text(
-                "Träwelcross",
-                style: defaultStyle.merge(style),
-              ),
+              child: Text("Träwelcross", style: defaultStyle.merge(style)),
             ),
           ),
         ),
