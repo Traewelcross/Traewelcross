@@ -1646,9 +1646,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get importRideSuccess =>
-      'Reisedaten erfolgreich übernommen. Siehe unten, welche Check-ins geplant sind. Beachte, dass manchmal Stationen/Liniennamen stark zwischen Check-in Provider und Drittanbieter abweichen. Daher kann Träwelcross nur vermuten.';
+      'Reisedaten erfolgreich übernommen. Siehe unten, welche Check-ins geplant sind. Beachte, dass manchmal Stationen/Liniennamen stark zwischen Check-in Provider und Drittanbieter abweichen. Daher kann Träwelcross nur vermuten. Außerdem sind die Indikatoricons bei den Reisen lediglich als Beispiel dort. Beim Check-in werden deine tatsächlichen Einstellungen übernommen.';
 
   @override
   String get importRideSemiSuccess =>
-      'Reisedaten nicht komplett erfolgreich übernommen. Siehe unten, welche Check-ins du machen kannst. Fehler sind aufgetreten und manche Teile deiner Reise fehlen wahrscheinlich.';
+      'Reisedaten nicht komplett erfolgreich übernommen. Siehe unten, welche Check-ins du machen kannst. Fehler sind aufgetreten und manche Teile deiner Reise fehlen wahrscheinlich. Außerdem sind die Indikatoricons bei den Reisen lediglich als Beispiel dort. Beim Check-in werden deine tatsächlichen Einstellungen übernommen.';
 }

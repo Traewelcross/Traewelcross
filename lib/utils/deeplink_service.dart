@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:app_links/app_links.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,12 +39,14 @@ class DeepLinkService {
     _shareIntentSub = ReceiveSharingIntent.instance.getMediaStream().listen(
       (files) => _handleShare(files),
     );
+    if(Platform.isAndroid || Platform.isIOS){
 
     ReceiveSharingIntent.instance.getInitialMedia().then((files) {
       if (files.isNotEmpty) {
         _handleShare(files);
       }
     });
+    }
   }
 
   void _handleShare(List<SharedMediaFile> text) {

@@ -2918,13 +2918,13 @@ abstract class AppLocalizations {
   /// No description provided for @importRideSuccess.
   ///
   /// In en, this message translates to:
-  /// **'Journey successfully imported. See below for what check-ins will be made. Note that because sometimes the station and line names deriviate between check-in provider and 3rd party operator, Träwelcross can only make an educated guess!'**
+  /// **'Journey successfully imported. See below for what check-ins will be made. Note that because sometimes the station and line names deriviate between check-in provider and 3rd party operator, Träwelcross can only make an educated guess! Also: the shown indicator icons in the journey(s) are only there as an example. Your actual settings will be applied when checking in.'**
   String get importRideSuccess;
 
   /// No description provided for @importRideSemiSuccess.
   ///
   /// In en, this message translates to:
-  /// **'Journey semi-successfully imported. See below for which check-ins can be made. Errors occured and some parts of your journey are very likely missing.'**
+  /// **'Journey semi-successfully imported. See below for which check-ins can be made. Errors occured and some parts of your journey are very likely missing. Also: the shown indicator icons in the journey(s) are only there as an example. Your actual settings will be applied when checking in.'**
   String get importRideSemiSuccess;
 }
 

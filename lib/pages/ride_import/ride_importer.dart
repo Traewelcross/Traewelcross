@@ -4,7 +4,10 @@ import 'package:traewelcross/components/alert_card.dart';
 import 'package:traewelcross/components/app_bar_title.dart';
 import 'package:traewelcross/components/main_scaffold.dart';
 import 'package:traewelcross/components/ride_quick_view.dart';
+import 'package:traewelcross/enums/trip_type.dart';
+import 'package:traewelcross/enums/trip_visibility.dart';
 import 'package:traewelcross/l10n/app_localizations.dart';
+import 'package:traewelcross/pages/checkin/checkin.dart';
 import 'package:traewelcross/pages/checkin/checkin_success.dart';
 import 'package:traewelcross/utils/api_providers/api_models.dart';
 import 'package:traewelcross/utils/api_providers/external/importer/importer.dart';
@@ -249,7 +252,7 @@ class _RideImporterState extends State<RideImporter> {
                         ),
                         rideCard,
                         if (checkIns.length == 1) ...[
-                          CheckInButton(cii: checkIns),
+                          CheckInAdditionalInfo(cii: checkIns),
                           SizedBox(height: 16),
                         ],
                       ],
@@ -262,7 +265,7 @@ class _RideImporterState extends State<RideImporter> {
                       spacing: 4,
                       children: [
                         rideCard,
-                        CheckInButton(cii: checkIns),
+                        CheckInAdditionalInfo(cii: checkIns),
                         SizedBox(height: 16),
                       ],
                     );
@@ -280,16 +283,16 @@ class _RideImporterState extends State<RideImporter> {
   }
 }
 
-class CheckInButton extends StatefulWidget {
-  const CheckInButton({super.key, required this.cii});
+class CheckInAdditionalInfo extends StatefulWidget {
+  const CheckInAdditionalInfo({super.key, required this.cii});
 
   final List<CheckInInfo> cii;
 
   @override
-  State<CheckInButton> createState() => _CheckInButtonState();
+  State<CheckInAdditionalInfo> createState() => _CheckInAdditionalInfoState();
 }
 
-class _CheckInButtonState extends State<CheckInButton> {
+class _CheckInAdditionalInfoState extends State<CheckInAdditionalInfo> {
   Future<void> beginCheckin() async {
     if (isCheckingIn) return;
     bool failedCheckin = false;
@@ -303,8 +306,8 @@ class _CheckInButtonState extends State<CheckInButton> {
           (i) => .fromCheckInInfo(
             cii: i,
             force: false,
-            type: .private,
-            visi: .private,
+            type: tripType,
+            visi: tripVisi,
           ),
         )
         .toList();
@@ -330,8 +333,8 @@ class _CheckInButtonState extends State<CheckInButton> {
               uuid: "uuid",
               body: "body",
               bodyMentions: [],
-              business: .private,
-              visibility: .private,
+              business: tripType,
+              visibility: tripVisi,
               likes: 0,
               liked: false,
               isLikable: false,
@@ -394,18 +397,28 @@ class _CheckInButtonState extends State<CheckInButton> {
   }
 
   bool isCheckingIn = false;
+  TripType tripType = .private;
+  TripVisibilityEnum tripVisi = .followerOnly;
   @override
   Widget build(BuildContext context) {
     final localize = AppLocalizations.of(context)!;
-    return FilledButton.icon(
-      onPressed: () => beginCheckin(),
-      label: Text(localize.checkIn),
-      icon: isCheckingIn
-          ? Transform.scale(
-              scale: 0.5,
-              child: const CircularProgressIndicator(strokeWidth: 8),
-            )
-          : const Icon(Icons.check),
+    return Column(
+      spacing: 4,
+      mainAxisSize: .min,
+      children: [
+        TripTypeSelection(selectedType: tripType.value, onTypeChanged: (i) => setState(() => tripType = TripType.fromValue(i.first))),
+        TripVisibility(selectedVisibility: tripVisi.value, onVisibilityChanged: (i) => setState(() => tripVisi = TripVisibilityEnum.fromValue(i.first))),
+        FilledButton.icon(
+          onPressed: () => beginCheckin(),
+          label: Text(localize.checkIn),
+          icon: isCheckingIn
+              ? Transform.scale(
+                  scale: 0.5,
+                  child: const CircularProgressIndicator(strokeWidth: 8),
+                )
+              : const Icon(Icons.check),
+        ),
+      ],
     );
   }
 }

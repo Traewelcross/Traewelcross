@@ -822,6 +822,6 @@
   "importRideFailureUnexpectedResponse": "At least once did the operators' API return an unexpected response or status code.",
   "importRideFailureNoLineWithStation": "At least one line on your journey doesn't stop at a stop it's supposed to stop at, according to the 3rd party app. This may happen when a line does extra stops that the check-in provider doesn't know of. It might also be because Träwelcross matched the wrong stops on accident.",
   "importRideFailureListEmpty": "Sorry, the mapped journey is empty. This can happen when no leg of the journey could be imported. Therefore, you cannot import this ride.",
-  "importRideSuccess": "Journey successfully imported. See below for what check-ins will be made. Note that because sometimes the station and line names deriviate between check-in provider and 3rd party operator, Träwelcross can only make an educated guess!",
-  "importRideSemiSuccess": "Journey semi-successfully imported. See below for which check-ins can be made. Errors occured and some parts of your journey are very likely missing."
+  "importRideSuccess": "Journey successfully imported. See below for what check-ins will be made. Note that because sometimes the station and line names deriviate between check-in provider and 3rd party operator, Träwelcross can only make an educated guess! Also: the shown indicator icons in the journey(s) are only there as an example. Your actual settings will be applied when checking in.",
+  "importRideSemiSuccess": "Journey semi-successfully imported. See below for which check-ins can be made. Errors occured and some parts of your journey are very likely missing. Also: the shown indicator icons in the journey(s) are only there as an example. Your actual settings will be applied when checking in."
 }
