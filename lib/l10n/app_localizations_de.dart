@@ -1596,7 +1596,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get importRideExplain =>
-      'Hier kannst du Reisen bzw. Fahrten importieren, die in externen Apps erstellt wurden. Aktuell unterstützte Apps sind:\n-DB Navigator (Deutsche Bahn)\n-ÖBB Scotty (Österreichische Bundesbahn) (coming soon)\nDu kannst deine Verbindung auch direkt mit Träwelcross teilen und so diese Seite überspringen!';
+      'Hier kannst du Reisen bzw. Fahrten importieren, die in externen Apps erstellt wurden. Aktuell unterstützte Apps sind:\n-DB Navigator (Deutsche Bahn)\nDu kannst deine Verbindung auch direkt mit Träwelcross teilen und so diese Seite überspringen!';
 
   @override
   String get importRideExperimental =>

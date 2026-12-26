@@ -27,7 +27,9 @@ class ImportHelper {
   };
   static const Map<String, Station> manualMap = {
     "hamburg hbf": .new(id: 3, name: "Hamburg Hbf", latitude: 0, longitude: 0, areas: null, identifiers: null),
-    "westerland sylt ": .new(id: 168901147, name: "Westerland(Sylt) ZOB/Bahnhof", latitude: 0, longitude: 0, areas: null, identifiers: null)
+    "westerland sylt ": .new(id: 168901147, name: "Westerland(Sylt) ZOB/Bahnhof", latitude: 0, longitude: 0, areas: null, identifiers: null),
+    "münchen hbf gl.5-10": .new(id: 2, name: "München Hbf", latitude: 0, longitude: 0, areas: null, identifiers: null),
+    "elze han ": .new(id: 168725767, name: "Elze(Leine)", latitude: 0, longitude: 0, areas: null, identifiers: null)
   };
   static final mapPattern = RegExp(replacementMap.keys.map(RegExp.escape).join("|"));
   static List<Station> fuzzySort(List<Station> listToSort, String nameToMatch){

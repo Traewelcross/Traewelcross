@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:traewelcross/app.dart';
 import 'package:traewelcross/components/alert_card.dart';
 import 'package:traewelcross/components/app_bar_title.dart';
 import 'package:traewelcross/components/main_scaffold.dart';
@@ -6,31 +7,47 @@ import 'package:traewelcross/l10n/app_localizations.dart';
 import 'package:traewelcross/pages/ride_import/ride_importer.dart';
 import 'package:traewelcross/utils/shared.dart';
 
-class RideImportBegin extends StatelessWidget {
-  RideImportBegin({super.key});
+class RideImportBegin extends StatefulWidget {
+  RideImportBegin({super.key, this.initText = ""});
+  final String initText;
+
+  @override
+  State<RideImportBegin> createState() => _RideImportBeginState();
+}
+
+class _RideImportBeginState extends State<RideImportBegin> {
   void _showExplainDialog(BuildContext context) {
     showDialog(
       context: context,
-      builder: (ctx) => _InformDialog(type: .inform,),
+      builder: (ctx) => ImportErrorInformDialog(type: .inform,),
     );
   }
+
   void _checkTextAndPrepare(BuildContext context){
     final text = controller.text;
     RegExp reg = .new(r"(http|https):\/\/([\w_-]+(?:(?:\.[\w_-]+)+))([\w.,@?^=%&:\/~+#-]*[\w@?^=%&\/~+#-])");
     final match = reg.firstMatch(text);
     if(match == null){
-      showDialog(context: context, builder: (ctx) => _InformDialog(type: .noURLFound));
+      showDialog(context: context, builder: (ctx) => ImportErrorInformDialog(type: .noURLFound));
       return;
     }
     final uri = Uri.parse(match[0]!);
     final ok = acceptedImportHosts.keys.contains(uri.host);
     if(!ok){
-      showDialog(context: context, builder: (ctx) => _InformDialog(type: .noSupportedOperator));
+      showDialog(context: context, builder: (ctx) => ImportErrorInformDialog(type: .noSupportedOperator));
       return;
     }
     Navigator.push(context, MaterialPageRoute(builder: (ctx) => RideImporter(uri: uri)));
   }
+
   final controller = TextEditingController();
+  @override
+  void initState(){
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => controller.text = widget.initText);
+  }
+
+
   @override
   Widget build(BuildContext context) {
     final localize = AppLocalizations.of(context)!;
@@ -52,16 +69,17 @@ class RideImportBegin extends StatelessWidget {
   }
 }
 
-enum _DialogType {
+enum DialogType {
   inform(),
   noURLFound(),
   noSupportedOperator()
 }
 
-class _InformDialog extends StatelessWidget {
-  const _InformDialog({required this.type});
+class ImportErrorInformDialog extends StatelessWidget {
+  const ImportErrorInformDialog({super.key, required this.type, this.toHomescreen = false});
 
-  final _DialogType type;
+  final DialogType type;
+  final bool toHomescreen;
   @override
   Widget build(BuildContext context) {
     final localize = AppLocalizations.of(context)!;
@@ -84,7 +102,17 @@ class _InformDialog extends StatelessWidget {
       .noURLFound => Text(localize.importRideNoURLFound),
       .noSupportedOperator => Text(localize.importRideNotSupported),
       },
-      actions: [FilledButton.icon(onPressed: () => Navigator.pop(context), label: Text(localize.done), icon: const Icon(Icons.done),)],
+      actions: [FilledButton.icon(onPressed: () {
+        if(toHomescreen){
+           Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (context) => Chrome()),
+          (Route<dynamic> route) => false,
+        );
+        }
+        else {
+          Navigator.pop(context);
+        }
+      }, label: Text(localize.done), icon: const Icon(Icons.done),)],
       actionsAlignment: .center,
     );
   }

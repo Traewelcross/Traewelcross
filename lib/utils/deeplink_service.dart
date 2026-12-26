@@ -3,14 +3,17 @@ import 'package:app_links/app_links.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:logger/logger.dart';
+import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:traewelcross/pages/detailed_ride_view.dart';
+import 'package:traewelcross/pages/ride_import/ride_import_begin.dart';
 import 'package:traewelcross/utils/authentication.dart';
 import 'package:traewelcross/utils/shared.dart';
 
 class DeepLinkService {
   late AppLinks _appLinks;
   StreamSubscription<Uri>? _linkSubscription;
+  StreamSubscription? _shareIntentSub;
   static const wearOSChannel = MethodChannel("watchChannel");
   Function? onLoginSuccess;
 
@@ -31,6 +34,26 @@ class DeepLinkService {
     _linkSubscription = _appLinks.uriLinkStream.listen((uri) {
       _handleUri(uri);
     });
+
+    _shareIntentSub = ReceiveSharingIntent.instance.getMediaStream().listen(
+      (files) => _handleShare(files),
+    );
+
+    ReceiveSharingIntent.instance.getInitialMedia().then((files) {
+      if (files.isNotEmpty) {
+        _handleShare(files);
+      }
+    });
+  }
+
+  void _handleShare(List<SharedMediaFile> text) {
+    if (text.first.type == .text) {
+      getIt<GlobalKey<NavigatorState>>().currentState?.push(
+        MaterialPageRoute(
+          builder: (ctx) => RideImportBegin(initText: text.first.path),
+        ),
+      );
+    }
   }
 
   void _handleUri(Uri uri) {
@@ -83,5 +106,6 @@ class DeepLinkService {
 
   void dispose() {
     _linkSubscription?.cancel();
+    _shareIntentSub?.cancel();
   }
 }

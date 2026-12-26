@@ -2840,7 +2840,7 @@ abstract class AppLocalizations {
   /// No description provided for @importRideExplain.
   ///
   /// In en, this message translates to:
-  /// **'Here, you can import rides/travel itineraries created in external apps. Currenly supported apps are:\n- DB Navigator (Deutsche Bahn)\n- ÖBB Scotty (Österreichische Bundesbahn) (coming soon)\nYou can skip this page by sharing the Text containing a supported link with Träwelcross through the sharing dialog!'**
+  /// **'Here, you can import rides/travel itineraries created in external apps. Currenly supported apps are:\n- DB Navigator (Deutsche Bahn)\nYou can skip this page by sharing the Text containing a supported link with Träwelcross through the sharing dialog!'**
   String get importRideExplain;
 
   /// No description provided for @importRideExperimental.

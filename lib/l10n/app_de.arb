@@ -464,7 +464,7 @@
   "tapHintEasterEgg0": "Sorry, aber das ist nicht Arrakis und du bist kein Fremen. Hier gibt's keine Sandwürmer!//Falsche Einstellungen um den Entwicklermodus zu aktivieren!//Lass das! Manche Leute versuchen zu schlafen.//Es heißt \"Klopf auf Holz\", nicht \"Klopf auf Version\".//Nazis von der Straße fegen!//Wer wesentliche Freiheiten aufgibt, um eine geringfügige Sicherheit zu bewirken, verdient weder Freiheit, noch Sicherheit.//Mehrzweckeier//Kein Gott, kein Staat, kein Ticketautomat.//Gebt Nazis die Straße zurück, Stein für Stein.//Hier könnte ihre Werbung stehen!",
   "importRide": "Fahrt importieren",
   "importRideWhatsThis": "Was ist das?",
-  "importRideExplain": "Hier kannst du Reisen bzw. Fahrten importieren, die in externen Apps erstellt wurden. Aktuell unterstützte Apps sind:\n-DB Navigator (Deutsche Bahn)\n-ÖBB Scotty (Österreichische Bundesbahn) (coming soon)\nDu kannst deine Verbindung auch direkt mit Träwelcross teilen und so diese Seite überspringen!",
+  "importRideExplain": "Hier kannst du Reisen bzw. Fahrten importieren, die in externen Apps erstellt wurden. Aktuell unterstützte Apps sind:\n-DB Navigator (Deutsche Bahn)\nDu kannst deine Verbindung auch direkt mit Träwelcross teilen und so diese Seite überspringen!",
   "importRideExperimental": "Dieses Feature ist experimentell und wird es wohl auch immer bleiben. Betreiber könnnen ihere APIs ohne Ankündigen verändern. Auch wenn alles funktionieren sollte, handelst du auf eigenes Risiko!",
   "importRideTextFieldHint": "Link/Text mit Link hier einfügen",
   "importRideNoURLFound": "Im eingefügten Text konnte keine URL gefunden werden. Bitte probiere nur den Link einzufügen",
