@@ -24,8 +24,9 @@ class DbImporter implements Importer {
     final recon = await client.get(
       Uri.parse("https://www.bahn.de/web/api/angebote/verbindung/$uuid"),
     );
-    if (recon.statusCode != 200)
+    if (recon.statusCode != 200) {
       return Future.error(ImportErrorTypes.unexpectedResponse);
+    }
     String reconString;
     try {
       reconString = jsonDecode(recon.body)["hinfahrtRecon"];
@@ -51,8 +52,9 @@ class DbImporter implements Importer {
       encoding: Encoding.getByName("UTF-8"),
       headers: {"Content-Type": "application/json"},
     );
-    if (connectionRequest.statusCode != 201)
+    if (connectionRequest.statusCode != 201) {
       return Future.error(ImportErrorTypes.unexpectedResponse);
+    }
     dynamic connections;
     try {
       connections = jsonDecode(

@@ -98,7 +98,6 @@ class ParsedLine {
     final line = match.group(2) ?? "";
     final trip = (match.group(3) ?? "").trim();
     if (forbiddenPrefixes.contains(prefix)){
-      print("forbidden prefix");
       prefix = "";
     }
     return ParsedLine(raw: text, prefix: prefix, line: line, trip: trip);

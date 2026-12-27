@@ -8,7 +8,7 @@ import 'package:traewelcross/pages/ride_import/ride_importer.dart';
 import 'package:traewelcross/utils/shared.dart';
 
 class RideImportBegin extends StatefulWidget {
-  RideImportBegin({super.key, this.initText = ""});
+  const RideImportBegin({super.key, this.initText = ""});
   final String initText;
 
   @override
